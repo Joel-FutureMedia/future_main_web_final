@@ -67,9 +67,15 @@ const brands = data.brands.map(brand => ({
 }));
 
 const otherOffers: Offer[] = [
-  { id: "digital-specials", category: "digital", brandId: "specials", brand: "Specials.na", title: "Specials.na", subtitle: "Deals where shoppers are already looking.", image: "/assets/Logos/fm_web_scroll_specials.png", fit: "contain", when: "", withHost: "", desc: "Put your deals on Specials.na and reach people comparing prices and promotions across Namibia. A clear placement for retail, food and local offers.", benefits: ["A featured placement on Specials.na.", "Your offer in front of shoppers looking for deals."], prime: "", enquire: enquire("Specials.na", "Specials.na") },
-  { id: "digital-shopbeat", category: "digital", brandId: "shopbeat", brand: "Shop Beat", title: "Shop Beat Demo", subtitle: "In-store audio while people are shopping.", image: "/assets/Logos/fm_web_scroll_shopbeat.png", fit: "contain", when: "", withHost: "", desc: "Shop Beat plays your message in store, at the moment a buying decision is being made. Use it for launches, price offers and always-on retail campaigns.", benefits: ["In-store audio around your product.", "A message heard while people are shopping."], prime: "", enquire: enquire("Shop Beat", "Shop Beat Demo") },
-  { id: "digital-entryfy", category: "digital", brandId: "entryfy", brand: "Entryfy", title: "Entryfy Competitions", subtitle: "Competitions with entries that come in clean.", image: "/assets/Logos/fm_web_scroll_entryfy.png", fit: "contain", when: "", withHost: "", desc: "Invite customers into a branded competition through Entryfy, with entries collected in one place and a simple way to keep the conversation going.", benefits: ["A branded competition page.", "Entries collected for your campaign."], prime: "", enquire: enquire("Entryfy", "Entryfy Competitions") },
+  { id: "specials-list-your-offers", category: "digital", brandId: "specials", brand: "Specials.na", title: "List Your Offers", subtitle: "Get seen by thousands of Namibian deal-seekers.", image: "/assets/Logos/fm_web_scroll_specials.png", fit: "contain", when: "", withHost: "", desc: "Get seen by thousands of Namibian deal-seekers.", benefits: ["Your offers in front of shoppers looking for deals.", "A listing on Specials.na."], prime: "", enquire: enquire("Specials.na", "List Your Offers") },
+  { id: "specials-specials-na-activation", category: "digital", brandId: "specials", brand: "Specials.na", title: "Specials.na Activation", subtitle: "Let our team engage with shoppers at your premises.", image: "/assets/Logos/fm_web_scroll_specials.png", fit: "contain", when: "", withHost: "", desc: "Let our team engage with shoppers at your premises.", benefits: ["A Specials.na team at your store.", "Shoppers engaged where they buy."], prime: "", enquire: enquire("Specials.na", "Specials.na Activation") },
+  { id: "specials-shopper-report", category: "digital", brandId: "specials", brand: "Specials.na", title: "Shopper Report", subtitle: "Ask Namibian shoppers about their preferences & perspectives.", image: "/assets/Logos/fm_web_scroll_specials.png", fit: "contain", when: "", withHost: "", desc: "Ask Namibian shoppers about their preferences & perspectives.", benefits: ["Shopper preferences and perspectives.", "A report you can use for the next campaign."], prime: "", enquire: enquire("Specials.na", "Shopper Report") },
+  { id: "shopbeat-book-a-demo", category: "digital", brandId: "shopbeat", brand: "Shop Beat", title: "Book a demo", subtitle: "Hear and see Shop Beat in action in your store.", image: "/assets/Logos/fm_web_scroll_shopbeat.png", fit: "contain", when: "", withHost: "", desc: "Hear and see Shop Beat in action in your store.", benefits: ["A demo in your store.", "Hear how Shop Beat sounds on site."], prime: "", enquire: enquire("Shop Beat", "Book a demo") },
+  { id: "shopbeat-silver-production-bundle", category: "digital", brandId: "shopbeat", brand: "Shop Beat", title: "Silver Production Bundle", subtitle: "5 x audio messages tailored to your store or promotions.", image: "/assets/Logos/fm_web_scroll_shopbeat.png", fit: "contain", when: "", withHost: "", desc: "5 x audio messages tailored to your store or promotions.", benefits: ["Five audio messages.", "Written for your store or promotions."], prime: "", enquire: enquire("Shop Beat", "Silver Production Bundle") },
+  { id: "shopbeat-gold-production-bundle", category: "digital", brandId: "shopbeat", brand: "Shop Beat", title: "Gold Production Bundle", subtitle: "10 x audio messages tailored to your store or promotions.", image: "/assets/Logos/fm_web_scroll_shopbeat.png", fit: "contain", when: "", withHost: "", desc: "10 x audio messages tailored to your store or promotions.", benefits: ["Ten audio messages.", "Written for your store or promotions."], prime: "", enquire: enquire("Shop Beat", "Gold Production Bundle") },
+  { id: "entryfy-gamification", category: "digital", brandId: "entryfy", brand: "Entryfy", title: "Gamification", subtitle: "Engage audiences with a fun game customized to look and feel like your brand.", image: "/assets/Logos/fm_web_scroll_entryfy.png", fit: "contain", when: "", withHost: "", desc: "Engage audiences with a fun game customized to look and feel like your brand.", benefits: ["A game in your brand’s look and feel.", "A reason for audiences to stay and play."], prime: "", enquire: enquire("Entryfy", "Gamification") },
+  { id: "entryfy-whatsapp-bot-entry", category: "digital", brandId: "entryfy", brand: "Entryfy", title: "WhatsApp Bot Entry", subtitle: "Easy, low-friction competition entries.", image: "/assets/Logos/fm_web_scroll_entryfy.png", fit: "contain", when: "", withHost: "", desc: "Easy, low-friction competition entries.", benefits: ["Entries through WhatsApp.", "A simple way into the competition."], prime: "", enquire: enquire("Entryfy", "WhatsApp Bot Entry") },
+  { id: "entryfy-receipt-validation", category: "digital", brandId: "entryfy", brand: "Entryfy", title: "Receipt Validation", subtitle: "Automated validation of receipts into 'buy & win' contests.", image: "/assets/Logos/fm_web_scroll_entryfy.png", fit: "contain", when: "", withHost: "", desc: "Automated validation of receipts into 'buy & win' contests.", benefits: ["Receipts checked automatically.", "A buy-and-win contest without manual sorting."], prime: "", enquire: enquire("Entryfy", "Receipt Validation") },
   { id: "digital-propertynews", category: "digital", brandId: "propertynews", brand: "Property News", title: "Property News", subtitle: "Reach buyers, agents and developers.", image: "/assets/Logos/fm_web_scroll_propnews.png", fit: "contain", when: "", withHost: "", desc: "Connect with people exploring homes, developments and the property market through Property News online.", benefits: ["A placement for property audiences.", "Your brand beside market news and listings."], prime: "", enquire: enquire("Property News", "Property News") },
   { id: "outdoor-gazebos", category: "outdoor", brandId: "promobasket", brand: "PromoBasket", title: "PromoBasket Gazebos", subtitle: "A branded stand people can find.", image: "/assets/Logos/fm_web_scroll_promo.png", fit: "contain", when: "", withHost: "", desc: "Branded gazebos for activations, exhibitions and launches, so your stand is easy to see and easy to walk up to.", benefits: ["A branded outdoor structure.", "A clear meeting point at the event."], prime: "", enquire: enquire("PromoBasket", "PromoBasket Gazebos") },
   { id: "outdoor-apparel", category: "outdoor", brandId: "promobasket", brand: "PromoBasket", title: "Apparel and Merch", subtitle: "Event wear that travels with your team.", image: "/assets/Logos/fm_web_scroll_promo.png", fit: "contain", when: "", withHost: "", desc: "Matching apparel and merchandise so your team is easy to spot at events, roadshows and brand days.", benefits: ["Branded apparel for your team.", "Merchandise guests can take away."], prime: "", enquire: enquire("PromoBasket", "Apparel and Merch") },
@@ -219,9 +225,35 @@ const categories = [
 <script type="application/json" id="offerCatalog" set:html={JSON.stringify(catalog).replace(/</g, "\\u003c")}></script>
 <Fragment slot="scripts">
 <script is:inline>
-(() => {
-  const catalog = JSON.parse(document.querySelector("#offerCatalog").textContent || "[]");
-  const byId = new Map(catalog.map(item => [item.id, item]));
+(async () => {
+  let catalog = JSON.parse(document.querySelector("#offerCatalog").textContent || "[]");
+  let byId = new Map(catalog.map(item => [item.id, item]));
+  const esc = value => String(value ?? "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+  const renderOffers = data => {
+    const main = document.querySelector(".offers-page-main");
+    if (!main || !(data.offers || []).length) return;
+    const categories = data.categories || [];
+    const brands = data.brands || [];
+    const offers = data.offers || [];
+    const filters = categories.map((cat, index) => `<button type="button" class="offers-filter${index === 0 ? " on" : ""}" data-filter="${esc(cat.id)}" role="tab" aria-selected="${index === 0 ? "true" : "false"}">${esc(cat.label)}</button>`).join("");
+    const sections = categories.map(cat => {
+      const items = offers.filter(item => cat.id === "all" || item.category === cat.id);
+      const brandBar = cat.id !== "broadcast" ? "" : `<div class="offers-brands" role="tablist" aria-label="Broadcast brands"><button type="button" class="offers-brand on" data-brand="">All brands</button>${brands.map(brand => `<button type="button" class="offers-brand" data-brand="${esc(brand.id)}"><img src="${esc(brand.logo || "")}" alt="" decoding="async"><span>${esc(brand.name)}</span></button>`).join("")}</div>`;
+      const cards = items.map(item => `<button type="button" class="offers-card" data-offer="${esc(item.id)}" data-brand="${esc(item.brandId)}" aria-haspopup="dialog"><span class="offers-thumb ${item.fit === "contain" ? "contain" : ""}"><img src="${esc(item.image)}" alt="" decoding="async" loading="lazy"></span><span class="offers-tag">${esc(item.brand)}</span><h3>${esc(item.title)}</h3><p>${esc(item.subtitle || "")}</p></button>`).join("");
+      return `<section class="offers-section" data-category="${esc(cat.id)}" ${cat.id === "all" ? "" : "hidden"}>${cat.id === "all" ? "" : `<h2>${esc(cat.label)}</h2>`}${brandBar}<div class="offers-grid">${cards}</div></section>`;
+    }).join("");
+    main.innerHTML = `<div class="offers-filters" role="tablist" aria-label="Offer categories">${filters}</div>${sections}`;
+  };
+  try {
+    if (window.FM) {
+      const remote = await FM.request("/api/offers/public");
+      if (remote.data?.offers?.length) {
+        catalog = remote.data.offers;
+        byId = new Map(catalog.map(item => [item.id, item]));
+        renderOffers(remote.data);
+      }
+    }
+  } catch (error) {}
   const filters = [...document.querySelectorAll(".offers-filter")];
   const sections = [...document.querySelectorAll(".offers-section")];
   const brandButtons = [...document.querySelectorAll(".offers-brand")];
@@ -356,29 +388,21 @@ const categories = [
     const offerName = current?.title || "";
     const brandName = current?.brand || "";
     const categoryName = categoryNames[current?.category] || current?.category || "";
-    const details = `Latest Offers enquiry. Offer: ${offerName}. Brand: ${brandName}. Category: ${categoryName}.`;
     try {
       if (!window.FM) throw new Error("We could not send that enquiry. Please try again.");
-      const body = {
-        name: data.name,
-        email: data.email,
-        telephone: data.phone,
-        company: data.company || "Not supplied",
-        message: details
-      };
-      const lists = await Promise.all([
-        FM.request("/api/brands/public").catch(() => ({ data: [] })),
-        FM.request("/api/sales/public").catch(() => ({ data: [] })),
-        FM.request("/api/services/public").catch(() => ({ data: [] }))
-      ]);
-      const brands = lists[0].data || [];
-      const sales = lists[1].data || [];
-      const services = lists[2].data || [];
-      const match = brands.find(entry => String(entry.name || "").toLowerCase() === brandName.toLowerCase());
-      if (match?.id) body.brandId = match.id;
-      if (sales[0]?.id) body.salesId = sales[0].id;
-      if (services[0]?.id) body.serviceId = services[0].id;
-      await FM.request("/api/contact", { method: "POST", body });
+      await FM.request("/api/offer-enquiries", {
+        method: "POST",
+        body: {
+          offerId: current?.id,
+          offerTitle: offerName,
+          brandName,
+          category: categoryName,
+          name: data.name,
+          email: data.email,
+          phone: data.phone,
+          company: data.company || ""
+        }
+      });
       if (formNote) formNote.textContent = "Enquiry received. The sales team will follow up shortly.";
       if (button) button.textContent = "Enquiry sent";
     } catch (error) {

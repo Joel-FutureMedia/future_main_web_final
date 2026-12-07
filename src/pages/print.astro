@@ -1,9 +1,10 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { offerRow } from '../lib/latest-offers.mjs';
-const hero = "/assets/Digital/10_Property%20News/FM_Brands_PropNews_Hero.webp";
+const landingBg = "/assets/print/FM_Brands_Print_Intro_Background.png";
+const hero = "/assets/print/FM_Brands_PropNews_Hero.png";
 const logo = "/assets/Logos/fm_web_scroll_propnews.png";
-const copy = "Reach people as they browse listings, compare properties and plan their next move. Advertise in the Property News booklet to showcase a property development, promote your listings or introduce your services to buyers, sellers and investors in Namibia.";
+const copy = "For over 23 years, Namibia’s most trusted source for property marketing, connecting buyers, sellers, and investors both locally and internationally.";
 const offers = [
   offerRow("fresh-fm", "Real Estate Breakfast", logo),
   offerRow("fresh-fm", "The Business Corner", logo),
@@ -25,19 +26,16 @@ const ways = [
   }
 ];
 ---
-<Layout title="Print | Future Media" bodyClass="brands digital print" preload={hero}>
+<Layout title="Print | Future Media" bodyClass="brands digital print" preload={landingBg}>
 <div class="branddeck" style="--n:2">
 <div class="brandstage">
 <section class="slide bintro on" id="network">
-  <div class="bgimg" style="background-image:url(/assets/landingpage_image.webp)"></div>
+  <div class="bgimg" style={`background-image:url(${landingBg})`}></div>
   <div class="introcopy">
     <p class="eyebrow seo-only">Print</p>
     <h1>Property News<br>in Print</h1>
     <p class="print-tag">Showcase your brand and properties in the hands of Namibia’s property readers.</p>
     <p>{copy}</p>
-  </div>
-  <div class="intro-person-wrap">
-    <img class="intro-person" src={hero} alt="Property News magazine cover" decoding="async" fetchpriority="high">
   </div>
   <a class="scroll-cue" href="#propertynews">
     <span class="scroll-arrow" aria-hidden="true"></span>

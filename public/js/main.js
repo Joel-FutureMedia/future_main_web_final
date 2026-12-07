@@ -3,7 +3,7 @@ const NAV=[
   {href:"/conferences.html",label:"Conferences"},
   {href:"/brands.html",label:"Brands",menu:[["/brands.html","Broadcast"],["/digital.html","Digital"],["/print.html","Print"],["/outdoor.html","Outdoor and Promotions"]]},
   {href:"/audience.html",label:"Audience Insights",menu:[["/audience.html","Insights"],["/media-audit.html","Media Audit"]]},
-  {href:"/news.html",label:"Latest News"}
+  {href:"/news.html",label:"Latest Stories"}
 ];
 const file=(location.pathname.split("/").filter(Boolean).pop()||"index").replace(/\.html$/,"");
 const page=file+".html";
@@ -73,9 +73,19 @@ document.querySelectorAll(".panel[data-offers], .panel[data-list]").forEach(pane
   };
 });
 
-(()=>{
+(async()=>{
   const quotes=document.querySelector(".quotes");
   if(!quotes)return;
+  if(window.FM){
+    try{
+      const res=await FM.request("/api/testimonials/public");
+      const items=res.data||[];
+      if(items.length){
+        const esc=value=>String(value??"").replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
+        quotes.innerHTML=items.map(item=>`<article><div class="quote-brand"><img src="${esc(item.logoUrl)}" alt="${esc(item.name)}" width="160" height="160" decoding="async" loading="lazy"><b>${esc(item.name)}</b></div><p>“${esc(item.quote)}”</p></article>`).join("");
+      }
+    }catch(e){}
+  }
   const slides=[...quotes.querySelectorAll("article")];
   if(slides.length<2)return;
   quotes.classList.add("quotes-slider");
@@ -110,6 +120,8 @@ document.querySelectorAll(".panel[data-offers], .panel[data-list]").forEach(pane
   const reset=()=>{clearInterval(timer);timer=setInterval(()=>go(i+1),5200)};
   go(0);reset();
   window.addEventListener("resize",()=>{track.style.transition="none";go(i);requestAnimationFrame(()=>{track.style.transition="";})});
+  if(window.fmObserve) window.fmObserve(quotes);
+  else quotes.classList.add("reveal-in");
 })();
 document.querySelectorAll("[data-bg]").forEach(el=>{
   const io=new IntersectionObserver(entries=>{
@@ -318,6 +330,7 @@ if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
     });
   },{rootMargin:"0px 0px -6% 0px",threshold:.14});
   revealNodes.forEach(el=>reveal.observe(el));
+  window.fmObserve=el=>reveal.observe(el);
 }
 chatForm.addEventListener("submit",event=>{
   event.preventDefault();

@@ -11,39 +11,98 @@
   const tokenKey = "fm_admin_token";
   const userKey = "fm_admin_user";
   const NAV = [
-    { group: "Home", items: [{ id: "overview", label: "Overview" }] },
+    { group: "Home", items: [
+      { id: "overview", label: "Overview" },
+      { id: "testimonials", label: "Testimonials", perm: "home.testimonials" }
+    ]},
+    { group: "Advertise", items: [
+      { id: "offers", label: "Offers", perm: "advertise.offers" },
+      { id: "offer-enquiries", label: "Offer enquiries", perm: "advertise.enquiries" }
+    ]},
+    { group: "Conferences", items: [
+      { id: "conference", label: "Page and highlights", perm: "conferences.content" },
+      { id: "conference-requests", label: "Forms", perm: "conferences.requests" }
+    ]},
+    { group: "Brands", items: [
+      { id: "brands", label: "Brands and their offers", perm: "brands.catalog" }
+    ]},
+    { group: "Audience Insights", items: [
+      { id: "insights", label: "Statistics", perm: "insights.content" },
+      { id: "audits", label: "Media audits", perm: "insights.audits" }
+    ]},
+    { group: "Latest News", items: [
+      { id: "news", label: "News", perm: "news.manage" }
+    ]},
+    { group: "Company", items: [
+      { id: "gallery", label: "Gallery", perm: "gallery.manage" },
+      { id: "vacancies", label: "Vacancies", perm: "vacancies.manage" },
+      { id: "applications", label: "Job applications", perm: "applications.jobs" },
+      { id: "contacts", label: "Contact messages", perm: "contacts.inbox" },
+      { id: "subscribers", label: "Newsletter", perm: "newsletter.manage" }
+    ]},
     { group: "Inbox", items: [
-      { id: "leads", label: "Leads" },
-      { id: "contacts", label: "Contact Us" },
-      { id: "audits", label: "Media audits" },
-      { id: "shopbeat", label: "Shopbeat demos" },
-      { id: "subscribers", label: "Newsletter" },
-      { id: "downloads", label: "Document requests" },
-      { id: "applications", label: "Job applications" },
-      { id: "freelancer-applications", label: "Freelancer applications" }
+      { id: "leads", label: "Leads", perm: "leads.manage" },
+      { id: "downloads", label: "Document requests", perm: "documents.manage" },
+      { id: "freelancer-applications", label: "Freelancer applications", perm: "applications.freelancers" },
+      { id: "shopbeat", label: "Shopbeat demos", perm: "shopbeat.manage" }
     ]},
-    { group: "Content", items: [
-      { id: "news", label: "News" },
-      { id: "events", label: "Events" },
-      { id: "gallery", label: "Gallery" },
-      { id: "banners", label: "Banners" },
-      { id: "documents", label: "Documents" },
-      { id: "vacancies", label: "Vacancies" },
-      { id: "freelancers", label: "Freelancer roles" }
+    { group: "Studio", items: [
+      { id: "events", label: "Events", perm: "events.manage" },
+      { id: "banners", label: "Banners", perm: "banners.manage" },
+      { id: "documents", label: "Documents", perm: "documents.manage" },
+      { id: "freelancers", label: "Freelancer roles", perm: "freelancers.manage" },
+      { id: "templates", label: "Email templates", perm: "email.manage" },
+      { id: "campaigns", label: "Email campaigns", perm: "email.manage" },
+      { id: "sales", label: "Sales options", perm: "catalog.manage" },
+      { id: "services", label: "Services", perm: "catalog.manage" },
+      { id: "sources", label: "Lead sources", perm: "catalog.manage" },
+      { id: "feelings", label: "Shopbeat feelings", perm: "shopbeat.manage" }
     ]},
-    { group: "Email", items: [
-      { id: "templates", label: "Templates" },
-      { id: "campaigns", label: "Campaigns" }
-    ]},
-    { group: "Catalog", items: [
-      { id: "brands", label: "Brands" },
-      { id: "sales", label: "Sales options" },
-      { id: "services", label: "Services" },
-      { id: "sources", label: "Lead sources" },
-      { id: "feelings", label: "Shopbeat feelings" }
-    ]},
-    { group: "Admin", items: [{ id: "users", label: "Users", super: true }] }
+    { group: "Access", super: true, items: [
+      { id: "users", label: "People" },
+      { id: "departments", label: "Departments" },
+      { id: "access-roles", label: "Roles" }
+    ]}
   ];
+
+  const ICONS = {
+    overview: `<rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/>`,
+    testimonials: `<path d="M7 16.5c.4-2.6 1.8-4 4-4V9.2C7.8 9.6 6 12 6 15.2V16.5h1zM15 16.5c.4-2.6 1.8-4 4-4V9.2c-3.2.4-5 2.8-5 6V16.5h1z"/>`,
+    offers: `<path d="M12.5 4.5l7 7-8 8-7-7V4.5h8z"/><circle cx="14.2" cy="9.2" r="1.1" fill="currentColor" stroke="none"/>`,
+    "offer-enquiries": `<path d="M5 6.5h14v9H8l-3 2.5v-2.5H5z"/>`,
+    conference: `<rect x="4" y="5.5" width="16" height="14" rx="2"/><path d="M8 4.5v3M16 4.5v3M4 10h16"/>`,
+    "conference-requests": `<rect x="6" y="3.5" width="12" height="17" rx="2"/><path d="M9 8.5h6M9 12h6M9 15.5h4"/>`,
+    brands: `<path d="M12 3.5l8 4.2-8 4.2-8-4.2 8-4.2z"/><path d="M4 12.2l8 4.2 8-4.2M4 16.2l8 4.2 8-4.2"/>`,
+    insights: `<path d="M5 19V11M12 19V5M19 19v-6"/>`,
+    audits: `<circle cx="11" cy="11" r="5.5"/><path d="M15.2 15.2L20 20"/>`,
+    news: `<path d="M5 6.5h11v12H7a2 2 0 0 1-2-2z"/><path d="M16 9h3v8a1.5 1.5 0 0 1-1.5 1.5H7"/><path d="M8 10h5M8 13h5"/>`,
+    gallery: `<rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.4"/><path d="M5.5 16.5l4-4 3 3 2-2 4 4"/>`,
+    vacancies: `<rect x="4" y="7.5" width="16" height="11" rx="2"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5M4 12h16"/>`,
+    applications: `<circle cx="12" cy="8.5" r="3"/><path d="M6 19.5c.8-3 3-4.5 6-4.5s5.2 1.5 6 4.5"/>`,
+    contacts: `<rect x="3.5" y="6" width="17" height="12" rx="2"/><path d="M4 7.5l8 6 8-6"/>`,
+    subscribers: `<path d="M4 7h11v8H4z"/><path d="M15 10l5-2.5v9L15 14"/>`,
+    leads: `<path d="M7 4.5h10v15l-5-3-5 3z"/>`,
+    downloads: `<path d="M12 4.5v10M8 11l4 4 4-4"/><path d="M5 19h14"/>`,
+    "freelancer-applications": `<circle cx="10" cy="8.5" r="3"/><path d="M4.5 19c.7-2.8 2.6-4.2 5.5-4.2 1 0 1.9.2 2.6.6"/><path d="M17 9.5v5M14.5 12h5"/>`,
+    shopbeat: `<path d="M6 8.5h12l-1 11H7z"/><path d="M9 8.5a3 3 0 0 1 6 0"/>`,
+    events: `<rect x="4" y="5.5" width="16" height="14" rx="2"/><path d="M8 4.5v3M16 4.5v3M4 10h16M12 13.2l.8 1.6 1.8.2-1.3 1.2.4 1.8L12 17.2 10.3 18l.4-1.8-1.3-1.2 1.8-.2z"/>`,
+    banners: `<rect x="3.5" y="6" width="17" height="12" rx="2"/><path d="M7 15l3-3 2 2 2-2 3 3"/>`,
+    documents: `<path d="M7 3.5h7l4 4V20.5H7z"/><path d="M14 3.5v4h4M9.5 12h5M9.5 15.5h5"/>`,
+    freelancers: `<rect x="9" y="3.5" width="6" height="9" rx="3"/><path d="M7 11.5a5 5 0 0 0 10 0M12 16.5V20M9 20h6"/>`,
+    templates: `<rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/>`,
+    campaigns: `<path d="M5 10v4h3l7 3.5V6.5L8 10z"/><path d="M16.5 10.2a3 3 0 0 1 0 3.6"/>`,
+    sales: `<circle cx="8" cy="8" r="3"/><circle cx="16" cy="16" r="3"/><path d="M17.5 6.5l-11 11"/>`,
+    services: `<circle cx="7" cy="7" r="2.2"/><circle cx="17" cy="7" r="2.2"/><circle cx="7" cy="17" r="2.2"/><circle cx="17" cy="17" r="2.2"/>`,
+    sources: `<path d="M10 13.5a4 4 0 0 0 6 0l2-2a4 4 0 0 0-5.6-5.6L11 7.2"/><path d="M14 10.5a4 4 0 0 0-6 0l-2 2a4 4 0 0 0 5.6 5.6L13 16.8"/>`,
+    feelings: `<path d="M12 19s-6.5-4-6.5-8.2A3.4 3.4 0 0 1 12 8.6a3.4 3.4 0 0 1 6.5 2.2C18.5 15 12 19 12 19z"/>`,
+    users: `<circle cx="9" cy="9" r="2.6"/><circle cx="16" cy="10" r="2.1"/><path d="M4.5 18.5c.6-2.4 2.4-3.6 4.5-3.6s3.9 1.2 4.5 3.6M14 15c1.6.1 3 .9 3.6 2.8"/>`,
+    departments: `<path d="M4.5 20V8.5L12 4.5l7.5 4V20"/><path d="M9.5 20v-5h5v5M4.5 12h15"/>`,
+    "access-roles": `<path d="M12 3.5l7 2.5v6c0 4.2-2.8 6.8-7 8.5-4.2-1.7-7-4.3-7-8.5v-6z"/><path d="M9 12.2l2 2 4-4.2"/>`
+  };
+
+  function navIcon(id) {
+    return `<svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true">${ICONS[id] || ICONS.overview}</svg>`;
+  }
 
   const state = { user: null, token: localStorage.getItem(tokenKey), saving: false };
 
@@ -143,7 +202,7 @@
     try {
       return await FM.request(path, Object.assign({ token: state.token, timeoutMs: options.form ? 90000 : 20000 }, options));
     } catch (error) {
-      if (error.status === 401 || error.status === 403) {
+      if (error.status === 401 || (error.status === 403 && error.message === "Request failed")) {
         if (!location.hash.includes("login")) signOut(true);
       }
       throw error;
@@ -160,6 +219,12 @@
     if (!silent) toast("Signed out");
   }
 
+  function personLabel(data) {
+    if (!data) return "";
+    if (data.role === "SUPER_ADMIN") return "Super admin";
+    return data.accessRole || data.department || "Admin";
+  }
+
   function signIn(data) {
     state.token = data.token;
     state.user = data;
@@ -167,21 +232,30 @@
     localStorage.setItem(userKey, JSON.stringify(data));
     $("#login").hidden = true;
     $("#shell").hidden = false;
-    $("#who").textContent = data.fullName + " · " + data.role;
+    $("#who").textContent = data.fullName + " · " + personLabel(data);
     renderNav();
     route();
   }
 
+  function allowed(item, group, role, perms) {
+    if (group.super || item.super) return role === "SUPER_ADMIN";
+    if (role === "SUPER_ADMIN") return true;
+    if (!item.perm) return true;
+    return perms.has(item.perm);
+  }
+
   function renderNav() {
-    const role = (state.user || user() || {}).role;
+    const current = state.user || user() || {};
+    const role = current.role;
+    const perms = new Set(current.permissions || []);
     const drawer = $("#drawer");
     if (drawer && !drawer.querySelector(".brand")) {
       drawer.insertAdjacentHTML("afterbegin", `<a class="brand" href="#/overview" aria-label="Future Media"><img src="/assets/logo.png" alt="Future Media"></a>`);
     }
     $("#nav").innerHTML = NAV.map(group => {
-      const items = group.items.filter(item => !item.super || role === "SUPER_ADMIN");
+      const items = group.items.filter(item => allowed(item, group, role, perms));
       if (!items.length) return "";
-      const links = items.map(item => `<a href="#/${item.id}" data-id="${item.id}">${item.label}</a>`).join("");
+      const links = items.map(item => `<a href="#/${item.id}" data-id="${item.id}">${navIcon(item.id)}<span>${item.label}</span></a>`).join("");
       return `<div class="nav-group"><h4>${group.group}</h4>${links}</div>`;
     }).join("");
   }
@@ -212,6 +286,48 @@
     $("#modal").hidden = false;
   }
 
+  function accessBoard(catalog, selected, hint = "Choose a role to fill these in, or pick the areas one by one.") {
+    const groups = {};
+    (catalog || []).forEach(entry => { (groups[entry.group] ||= []).push(entry); });
+    const cards = Object.entries(groups).map(([group, items]) => {
+      const chips = items.map(entry => `<label class="access-chip"><input type="checkbox" name="perm" value="${escape(entry.key)}" ${selected.has(entry.key) ? "checked" : ""}><span>${escape(entry.label)}</span></label>`).join("");
+      return `<section class="perm-group"><header><h3>${escape(group)}</h3><button type="button" class="perm-all" data-perm-all>All</button></header><div class="checks">${chips}</div></section>`;
+    }).join("");
+    return `<div class="access-board full" id="permGrid">
+      <div class="access-head"><b>What they can open</b><span id="permCount"></span></div>
+      ${hint ? `<p class="access-hint">${hint}</p>` : ""}
+      <div class="perm-grid">${cards}</div>
+    </div>
+    <p class="access-note full" id="superNote" hidden>Super admins can open every area.</p>`;
+  }
+
+  function bindAccessBoard(root) {
+    const grid = root.querySelector("#permGrid");
+    if (!grid) return () => {};
+    const count = root.querySelector("#permCount");
+    const refresh = () => {
+      const boxes = [...grid.querySelectorAll("input[name=perm]")];
+      const on = boxes.filter(box => box.checked).length;
+      if (count) count.textContent = on + " of " + boxes.length + " selected";
+      grid.querySelectorAll(".perm-group").forEach(group => {
+        const groupBoxes = [...group.querySelectorAll("input[name=perm]")];
+        const button = group.querySelector("[data-perm-all]");
+        if (button) button.textContent = groupBoxes.every(box => box.checked) ? "Clear" : "All";
+      });
+    };
+    grid.addEventListener("change", refresh);
+    grid.addEventListener("click", event => {
+      const button = event.target.closest("[data-perm-all]");
+      if (!button) return;
+      const groupBoxes = [...button.closest(".perm-group").querySelectorAll("input[name=perm]")];
+      const clear = groupBoxes.every(box => box.checked);
+      groupBoxes.forEach(box => { box.checked = !clear; });
+      refresh();
+    });
+    refresh();
+    return refresh;
+  }
+
   function closeModal() { $("#modal").hidden = true; }
 
   function field(label, name, value = "", type = "text", extra = "") {
@@ -220,7 +336,7 @@
     if (type === "checkbox") return `<label><input type="checkbox" name="${name}" ${value ? "checked" : ""}> ${label}</label>`;
     if (type === "color") return `<label>${label}<span class="color"><input type="color" value="${escape(value || "#0b1f3a")}" data-color="${name}"><input name="${name}" value="${escape(value || "")}"></span></label>`;
     if (type === "file") {
-      const accept = name === "images" || name === "image" ? "accept=\"image/*\"" : name === "media" ? "accept=\"image/*,video/*,.pdf\"" : "";
+      const accept = name === "images" || name === "image" || name === "logo" ? "accept=\"image/*\"" : name === "media" ? "accept=\"image/*,video/*,.pdf\"" : "";
       const multiple = name === "images" ? "multiple" : "";
       return `<label class="${extra}">${label}<input type="file" name="${name}" ${multiple} ${accept}></label>`;
     }
@@ -621,36 +737,82 @@
       }))
   });
 
-  const pageGallery = () => simpleMediaPage({
-    path: "/api/gallery", noun: "image", title: "Gallery", createLabel: "Upload",
-    headers: ["", "Title", "Date", ""],
-    row: g => `<tr><td>${mediaCell(g.imagePath)}</td><td>${escape(g.title)}</td><td>${fmt(g.createdDate)}</td><td><div class="row-actions"><button type="button" class="mini" data-edit="${g.id}">Edit</button><button class="mini danger" data-del="${g.id}">Delete</button></div></td></tr>`,
-    deletePath: id => "/api/gallery/" + id, itemPath: id => "/api/gallery/" + id,
-    form: item => multipartForm(item ? "Edit image" : "Upload images",
-      field("Title", "title", item?.title || "") + currentFile(item) + field(item ? "Replace image" : "Images", item ? "image" : "images", "", "file", "full"),
-      ev => saveForm(ev, "Uploading images…", item ? "Image updated" : "Images uploaded", async () => {
+  async function pageGallery() {
+    const [imagesRes, categoriesRes] = await Promise.all([
+      api("/api/gallery"),
+      api("/api/gallery/categories")
+    ]);
+    const categories = categoriesRes.data || [];
+    const nameOf = id => categories.find(category => String(category.id) === String(id))?.name || "Uncategorised";
+    const rows = (imagesRes.data || []).map(image => `<tr>
+      <td>${mediaCell(image.imagePath)}</td>
+      <td>${escape(image.title || "Photo")}</td>
+      <td>${escape(nameOf(image.category?.id))}</td>
+      <td>${fmt(image.createdDate)}</td>
+      <td><div class="row-actions"><button type="button" class="mini" data-edit="${image.id}">Edit</button><button class="mini danger" data-del="${image.id}">Delete</button></div></td>
+    </tr>`).join("");
+    const cats = categories.map(category => `<tr>
+      <td><b>${escape(category.name)}</b><div style="color:var(--muted)">${escape(category.blurb || "")}</div></td>
+      <td><div class="row-actions"><button type="button" class="mini" data-cat="${category.id}">Edit</button><button class="mini danger" data-catdel="${category.id}">Delete</button></div></td>
+    </tr>`).join("");
+    view.innerHTML = toolbar("Gallery", `<button type="button" class="ghost" data-newcat>New category</button><button type="button" class="btn" data-create style="width:auto">Upload photos</button>`)
+      + `<div class="grid-2"><div class="card"><h2>Categories</h2>${table(["Category", ""], cats)}</div><div class="card"><h2>Photos</h2>${table(["", "Title", "Category", "Date", ""], rows)}</div></div>`;
+    const categoryOptions = categories.map(category => `<option value="${category.id}">${escape(category.name)}</option>`).join("");
+    const openPhoto = item => multipartForm(item ? "Edit photo" : "Upload photos",
+      `<label>Category<select name="categoryId"><option value="">Uncategorised</option>${categoryOptions}</select></label>` +
+      field("Title", "title", item?.title || "") +
+      (item ? currentFile(item) : "") +
+      field(item ? "Replace image" : "Images", item ? "image" : "images", "", "file", "full"),
+      ev => saveForm(ev, "Saving photos…", item ? "Photo updated" : "Photos uploaded", async () => {
         const fd = new FormData(ev.target);
+        if (!item && !(ev.target.images?.files || []).length) throw new Error("Choose at least one image");
         if (item) {
+          fd.append("updateCategory", "true");
           if (!fd.get("image")?.size) fd.delete("image");
           await api("/api/gallery/" + item.id, { method: "PUT", form: true, body: fd });
         } else {
           const files = ev.target.images.files;
-          if (!files.length) throw new Error("Choose at least one image");
           if (files.length === 1) {
             const single = new FormData();
             if (fd.get("title")) single.append("title", fd.get("title"));
+            if (fd.get("categoryId")) single.append("categoryId", fd.get("categoryId"));
             single.append("image", files[0]);
             await api("/api/gallery/single", { method: "POST", form: true, body: single });
           } else {
             const multi = new FormData();
             if (fd.get("title")) multi.append("title", fd.get("title"));
+            if (fd.get("categoryId")) multi.append("categoryId", fd.get("categoryId"));
             [...files].forEach(file => multi.append("images", file));
             await api("/api/gallery/multiple", { method: "POST", form: true, body: multi });
           }
         }
         return pageGallery;
-      }))
-  });
+      }));
+    const openCategory = item => {
+      openModal(`<h2>${item ? "Edit category" : "New category"}</h2><form id="mform">${field("Name", "name", item?.name || "")}${field("Description", "blurb", item?.blurb || "", "textarea")}<div class="modal-actions"><button type="button" class="ghost" data-close>Cancel</button><button type="submit">Save</button></div></form>`);
+      $("#mform").onsubmit = ev => saveForm(ev, "Saving category…", "Category saved", async () => {
+        const body = Object.fromEntries(new FormData(ev.target).entries());
+        if (!body.name) throw new Error("Name is required");
+        await api(item ? "/api/gallery/categories/" + item.id : "/api/gallery/categories", { method: item ? "PUT" : "POST", body });
+        return pageGallery;
+      });
+    };
+    view.onclick = async e => {
+      const btn = buttonFrom(e);
+      if ("create" in btn.dataset) return openPhoto(null);
+      if ("newcat" in btn.dataset) return openCategory(null);
+      if (btn.dataset.cat) return openCategory(categories.find(category => String(category.id) === btn.dataset.cat));
+      if (btn.dataset.catdel) { if (await confirmDelete("/api/gallery/categories/" + btn.dataset.catdel, "category")) pageGallery(); return; }
+      if (btn.dataset.edit) {
+        const item = (imagesRes.data || []).find(image => String(image.id) === btn.dataset.edit);
+        openPhoto(item);
+        const select = document.querySelector("#mform select[name=categoryId]");
+        if (select && item?.category?.id) select.value = String(item.category.id);
+        return;
+      }
+      if (btn.dataset.del && await confirmDelete("/api/gallery/" + btn.dataset.del, "photo")) pageGallery();
+    };
+  }
 
   async function pageVacancies() {
     const [vacanciesRes, appsRes] = await Promise.all([
@@ -772,8 +934,27 @@
       }))
   });
 
+  let pressTarget = null;
+  let shieldCloseUntil = 0;
+  document.addEventListener("pointerdown", e => { pressTarget = e.target; }, true);
+  document.addEventListener("change", e => {
+    const field = e.target;
+    if (!field.closest || !field.closest("#modalCard")) return;
+    if (field.matches("select, input[type=color], input[type=date], input[type=file], input[type=datetime-local]")) {
+      shieldCloseUntil = Date.now() + 600;
+    }
+  }, true);
+
   document.body.addEventListener("click", async e => {
-    if (buttonFrom(e).dataset.close != null || e.target.id === "modal") closeModal();
+    const pressed = pressTarget;
+    const mouseClick = e.detail > 0;
+    const startedInForm = pressed && pressed.closest && pressed.closest("#modalCard");
+    const closeControl = e.target.closest ? e.target.closest("[data-close]") : null;
+    const pressedClose = pressed && pressed.closest ? pressed.closest("[data-close]") : null;
+    const pressedBackdrop = pressed && pressed.id === "modal";
+    const shielded = Date.now() < shieldCloseUntil;
+    if (!shielded && closeControl && (!mouseClick || pressedClose)) closeModal();
+    else if (!shielded && !startedInForm && e.target.id === "modal" && (!mouseClick || pressedBackdrop)) closeModal();
     if (buttonFrom(e).dataset.file) { e.stopPropagation(); await download("/api/gated-documents/" + buttonFrom(e).dataset.file + "/file", "document"); }
     if (buttonFrom(e).dataset.reqs) {
       const res = await api("/api/gated-documents/" + buttonFrom(e).dataset.reqs + "/requests");
@@ -820,7 +1001,7 @@
     };
   }
 
-  const pageBrands = catalogPage({ path: "/api/brands", title: "Brands", noun: "brand" });
+  const pageBrands = pageBrandDesk;
   const pageSales = catalogPage({ path: "/api/sales", title: "Sales options", noun: "sales option" });
   const pageServices = catalogPage({ path: "/api/services", title: "Services", noun: "service" });
   const pageSources = catalogPage({ path: "/api/leads/sources", title: "Lead sources", noun: "source" });
@@ -832,15 +1013,17 @@
       const q = $("#q").value.trim();
       const res = q ? await api("/api/users/search?keyword=" + encodeURIComponent(q)) : await api("/api/users");
       const rows = (res.data || []).map(u => `<tr>
-        <td>${escape(u.fullName)}</td><td>${escape(u.email)}</td><td>${pill(u.role)}</td>
+        <td>${escape(u.fullName)}</td><td>${escape(u.email)}</td>
+        <td>${u.role === "SUPER_ADMIN" ? pill("Super admin", "red") : pill(u.accessRole || "Staff")}</td>
+        <td>${escape(u.department || "—")}</td>
         <td>${u.enabled ? pill("Enabled","green") : pill("Disabled","red")}</td>
         <td><div class="row-actions">
           <button type="button" class="mini" data-act="${u.id}" data-kind="${u.enabled ? "disable" : "enable"}">${u.enabled ? "Disable" : "Enable"}</button>
-          <button type="button" class="mini" data-edit="${u.id}">Edit</button>
+          <button type="button" class="mini" data-edit="${u.id}">Access</button>
           <button class="mini danger" data-del="${u.id}">Delete</button>
         </div></td>
       </tr>`).join("");
-      $("#userTable").innerHTML = table(["Name","Email","Role","Status",""], rows);
+      $("#userTable").innerHTML = table(["Name","Email","Role","Department","Status",""], rows);
     };
     $("#q").addEventListener("input", () => { clearTimeout(pageUsers.t); pageUsers.t = setTimeout(draw, 240); });
     view.onclick = async e => {
@@ -860,18 +1043,53 @@
     draw();
   }
 
-  function userForm(item) {
-    openModal(`<h2>${item ? "Edit user" : "New user"}</h2><form id="mform" class="form-grid">
+  async function userForm(item) {
+    const [deps, roles, catalog] = await Promise.all([
+      api("/api/access/departments"),
+      api("/api/access/roles"),
+      api("/api/access/catalog")
+    ]);
+    const selected = new Set(item?.permissions || []);
+    openModal(`<h2>${item ? "Edit admin" : "New admin"}</h2><p class="access-lead">Set the account, then choose which parts of the portal they can use.</p><form id="mform" class="form-grid">
       ${field("Full name", "fullName", item?.fullName || "")}
       ${field("Email", "email", item?.email || "", "email")}
       ${field(item ? "New password (optional)" : "Password", "password", "", "password")}
-      <label>Role<select name="role"><option ${item?.role === "USER" ? "selected" : ""}>USER</option><option ${item?.role === "SUPER_ADMIN" ? "selected" : ""}>SUPER_ADMIN</option></select></label>
-      <div class="modal-actions full"><button type="button" class="ghost" data-close type="button">Cancel</button><button type="submit">Save</button></div>
-    </form>`);
-    $("#mform").onsubmit = ev => saveForm(ev, "Saving user…", item ? "User updated" : "User created", async () => {
-      const body = Object.fromEntries(new FormData(ev.target).entries());
+      <label>Account<select name="role" id="accountRole"><option value="USER" ${item?.role !== "SUPER_ADMIN" ? "selected" : ""}>Admin</option><option value="SUPER_ADMIN" ${item?.role === "SUPER_ADMIN" ? "selected" : ""}>Super admin</option></select></label>
+      <label>Department<select name="departmentId"><option value="">None</option>${(deps.data || []).map(dep => `<option value="${dep.id}" ${String(item?.departmentId) === String(dep.id) ? "selected" : ""}>${escape(dep.name)}</option>`).join("")}</select></label>
+      <label>Role<select name="accessRoleId" id="accessRole"><option value="">Custom</option>${(roles.data || []).map(role => `<option value="${role.id}" ${String(item?.accessRoleId) === String(role.id) ? "selected" : ""}>${escape(role.name)}</option>`).join("")}</select></label>
+      ${accessBoard(catalog.data, selected)}
+      <div class="modal-actions full"><button type="button" class="ghost" data-close>Cancel</button><button type="submit">Save</button></div>
+    </form>`, true);
+    const roleSelect = $("#accessRole");
+    const account = $("#accountRole");
+    const refreshAccess = bindAccessBoard($("#mform"));
+    const paintAccess = () => {
+      const superAdmin = account.value === "SUPER_ADMIN";
+      $("#permGrid").hidden = superAdmin;
+      $("#superNote").hidden = !superAdmin;
+    };
+    account.onchange = paintAccess;
+    roleSelect.onchange = () => {
+      const role = (roles.data || []).find(entry => String(entry.id) === roleSelect.value);
+      if (!role) return;
+      const keys = new Set(role.permissions || []);
+      document.querySelectorAll("#permGrid input[name=perm]").forEach(box => { box.checked = keys.has(box.value); });
+      refreshAccess();
+    };
+    paintAccess();
+    $("#mform").onsubmit = ev => saveForm(ev, "Saving person…", item ? "Access updated" : "Person created", async () => {
+      const form = ev.target;
+      const body = {
+        fullName: form.fullName.value,
+        email: form.email.value,
+        password: form.password.value,
+        role: form.role.value,
+        departmentId: form.departmentId.value || null,
+        accessRoleId: form.accessRoleId.value || null,
+        permissions: [...form.querySelectorAll("input[name=perm]:checked")].map(box => box.value)
+      };
       if (!body.fullName || !body.email) throw new Error("Name and email are required");
-      if (!item && !body.password) throw new Error("A password is required for a new user");
+      if (!item && !body.password) throw new Error("A password is required for a new person");
       if (item && !body.password) delete body.password;
       await api(item ? "/api/users/" + item.id : "/api/users", { method: item ? "PUT" : "POST", body });
       return pageUsers;
@@ -1102,8 +1320,355 @@
     });
   }
 
+  async function pageTestimonials() {
+    const res = await api("/api/testimonials");
+    const rows = (res.data || []).map(item => `<tr>
+      <td>${item.logoUrl ? mediaCell(item.logoUrl) : ""}</td>
+      <td><b>${escape(item.name)}</b></td>
+      <td>${escape(item.quote)}</td>
+      <td>${item.active ? pill("Live","green") : pill("Hidden","amber")}</td>
+      <td><div class="row-actions"><button type="button" class="mini" data-edit="${item.id}">Edit</button><button class="mini danger" data-del="${item.id}">Delete</button></div></td>
+    </tr>`).join("");
+    view.innerHTML = toolbar("Testimonials", `<button type="button" class="btn" data-create style="width:auto">Add testimonial</button>`) + table(["", "Name", "Quote", "Status", ""], rows);
+    const open = item => multipartForm(item ? "Edit testimonial" : "New testimonial",
+      field("Name", "name", item?.name || "") +
+      field("Quote", "quote", item?.quote || "", "textarea") +
+      field("Order", "sortOrder", item?.sortOrder ?? "", "number") +
+      `<label>Visible <select name="active"><option value="true" ${item?.active !== false ? "selected" : ""}>Yes</option><option value="false" ${item?.active === false ? "selected" : ""}>No</option></select></label>` +
+      (item?.logoUrl ? currentFile({ imagePath: item.logoUrl, mediaPath: item.logoUrl }) : "") +
+      field(item ? "Replace logo" : "Logo", "logo", "", "file"),
+      ev => saveForm(ev, "Saving testimonial…", "Testimonial saved", async () => {
+        const fd = new FormData(ev.target);
+        if (!item && !fd.get("logo")?.size) throw new Error("Choose a logo");
+        if (item && !fd.get("logo")?.size) fd.delete("logo");
+        await api(item ? "/api/testimonials/" + item.id : "/api/testimonials", { method: item ? "PUT" : "POST", form: true, body: fd });
+        return pageTestimonials;
+      }));
+    view.onclick = async e => {
+      const btn = buttonFrom(e);
+      if ("create" in btn.dataset) return open(null);
+      if (btn.dataset.edit) return open((res.data || []).find(item => String(item.id) === btn.dataset.edit));
+      if (btn.dataset.del && await confirmDelete("/api/testimonials/" + btn.dataset.del, "testimonial")) pageTestimonials();
+    };
+  }
+
+  async function pageOffers() {
+    const [offersRes, categoriesRes] = await Promise.all([api("/api/offers"), api("/api/offers/categories")]);
+    const offers = offersRes.data || [];
+    const categories = categoriesRes.data || [];
+    const brand = decodeURIComponent((location.hash.split("/")[2] || ""));
+    const brands = [...new Set(offers.map(item => item.brandName).filter(Boolean))].sort();
+    const shown = brand ? offers.filter(item => item.brandName === brand || item.brandKey === brand) : offers;
+    const rows = shown.map(item => `<tr>
+      <td>${mediaCell(item.imageUrl)}</td>
+      <td><b>${escape(item.title)}</b><div style="color:var(--muted)">${escape(item.subtitle || "")}</div></td>
+      <td>${escape(item.brandName)}</td>
+      <td>${escape(item.category?.label || "")}</td>
+      <td>${item.published ? pill("Live","green") : pill("Hidden","amber")}</td>
+      <td><div class="row-actions"><button type="button" class="mini" data-edit="${item.id}">Edit</button><button class="mini danger" data-del="${item.id}">Delete</button></div></td>
+    </tr>`).join("");
+    view.innerHTML = toolbar("Offers", `<button type="button" class="ghost" data-newcat>New category</button><button type="button" class="btn" data-create style="width:auto">Add offer</button>`)
+      + `<div class="filters" style="margin-bottom:14px"><button type="button" class="mini ${brand ? "" : "on"}" data-brand="">All brands</button>${brands.map(name => `<button type="button" class="mini ${name === brand ? "on" : ""}" data-brand="${escape(name)}">${escape(name)}</button>`).join("")}</div>`
+      + table(["", "Offer", "Brand", "Category", "Status", ""], rows);
+    const categoryOptions = categories.map(category => `<option value="${category.id}">${escape(category.label)}</option>`).join("");
+    const open = item => multipartForm(item ? "Edit offer" : "New offer",
+      field("Title", "title", item?.title || "") +
+      field("Brand", "brandName", item?.brandName || "") +
+      field("Brand key", "brandKey", item?.brandKey || "") +
+      `<label>Category<select name="categoryId">${categoryOptions}</select></label>` +
+      field("Short line", "subtitle", item?.subtitle || "") +
+      field("When", "whenText", item?.whenText || "") +
+      field("With", "withHost", item?.withHost || "") +
+      field("Description", "description", item?.description || "", "textarea") +
+      field("What the sponsor receives, one per line", "benefits", item?.benefits || "", "textarea") +
+      field("Prime note", "prime", item?.prime || "", "textarea") +
+      `<label>Image fit<select name="fit"><option value="cover" ${item?.fit !== "contain" ? "selected" : ""}>Cover</option><option value="contain" ${item?.fit === "contain" ? "selected" : ""}>Contain</option></select></label>` +
+      `<label>Published <select name="published"><option value="true" ${item?.published !== false ? "selected" : ""}>Yes</option><option value="false">No</option></select></label>` +
+      field("Order", "sortOrder", item?.sortOrder ?? "", "number") +
+      (item ? `<input type="hidden" name="slug" value="${escape(item.slug || "")}">` : "") +
+      (item?.imageUrl ? currentFile({ imagePath: item.imageUrl }) : "") +
+      field(item ? "Replace image" : "Image", "image", "", "file", "full"),
+      ev => saveForm(ev, "Saving offer…", "Offer saved", async () => {
+        const fd = new FormData(ev.target);
+        if (!fd.get("title") || !fd.get("brandName")) throw new Error("Title and brand are required");
+        if (!item && !fd.get("image")?.size) throw new Error("Choose an image");
+        if (item && !fd.get("image")?.size) fd.delete("image");
+        await api(item ? "/api/offers/" + item.id : "/api/offers", { method: item ? "PUT" : "POST", form: true, body: fd });
+        return pageOffers;
+      }));
+    view.onclick = async e => {
+      const btn = buttonFrom(e);
+      if (btn.dataset.brand != null && btn.dataset.brand !== undefined && !btn.dataset.edit && !btn.dataset.del && !("create" in btn.dataset)) {
+        location.hash = btn.dataset.brand ? "#/offers/" + encodeURIComponent(btn.dataset.brand) : "#/offers";
+        return;
+      }
+      if ("create" in btn.dataset) {
+        open(brand ? { brandName: brand } : null);
+        return;
+      }
+      if ("newcat" in btn.dataset) {
+        openModal(`<h2>New offer category</h2><form id="mform">${field("Name", "label")}<div class="modal-actions"><button type="button" class="ghost" data-close>Cancel</button><button type="submit">Save</button></div></form>`);
+        $("#mform").onsubmit = ev => saveForm(ev, "Saving category…", "Category saved", async () => {
+          const body = Object.fromEntries(new FormData(ev.target).entries());
+          await api("/api/offers/categories", { method: "POST", body });
+          return pageOffers;
+        });
+        return;
+      }
+      if (btn.dataset.edit) {
+        const item = offers.find(offer => String(offer.id) === btn.dataset.edit);
+        open(item);
+        const select = document.querySelector("#mform select[name=categoryId]");
+        if (select && item?.category?.id) select.value = String(item.category.id);
+        return;
+      }
+      if (btn.dataset.del && await confirmDelete("/api/offers/" + btn.dataset.del, "offer")) pageOffers();
+    };
+  }
+
+  async function pageOfferEnquiries() {
+    const res = await api("/api/offer-enquiries");
+    const rows = (res.data || []).map(item => `<tr>
+      <td><b>${escape(item.name)}</b><div style="color:var(--muted)">${escape(item.email)}</div></td>
+      <td>${escape(item.phone || "—")}</td>
+      <td>${escape(item.company || "—")}</td>
+      <td><b>${escape(item.offerTitle || "Offer")}</b><div style="color:var(--muted)">${escape(item.brandName || "")} · ${escape(item.category || "")}</div></td>
+      <td>${fmt(item.createdAt)}</td>
+      <td><button class="mini danger" data-del="${item.id}">Delete</button></td>
+    </tr>`).join("");
+    view.innerHTML = toolbar("Offer enquiries") + table(["Person", "Phone", "Company", "Offer and brand", "Date", ""], rows);
+    view.onclick = async e => {
+      const id = buttonFrom(e).dataset.del;
+      if (id && await confirmDelete("/api/offer-enquiries/" + id, "enquiry")) pageOfferEnquiries();
+    };
+  }
+
+  async function pageConference() {
+    const [settingsRes, highlightsRes] = await Promise.all([
+      api("/api/conference/settings"),
+      api("/api/conference/highlights")
+    ]);
+    const settings = settingsRes.data || {};
+    const rows = (highlightsRes.data || []).map(item => `<tr>
+      <td>${mediaCell(item.imageUrl)}</td>
+      <td><b>${escape(item.title)}</b><div style="color:var(--muted)">${escape(item.tag || "")}</div></td>
+      <td>${escape(item.summary || "")}</td>
+      <td>${item.active ? pill("Live","green") : pill("Hidden","amber")}</td>
+      <td><div class="row-actions"><button type="button" class="mini" data-edit="${item.id}">Edit</button><button class="mini danger" data-del="${item.id}">Delete</button></div></td>
+    </tr>`).join("");
+    view.innerHTML = `<form id="confSettings" class="card form-grid">
+      <h2 class="full">Conference page</h2>
+      ${field("Title", "title", settings.title || "")}
+      ${field("Subtitle", "subtitle", settings.subtitle || "", "textarea")}
+      ${field("Description", "description", settings.description || "", "textarea")}
+      ${field("Buy a ticket link", "ticketUrl", settings.ticketUrl || "")}
+      <div class="modal-actions full"><button type="submit" class="btn">Save page</button></div>
+    </form>` + toolbar("Highlights of past events", `<button type="button" class="btn" data-create style="width:auto">Add highlight</button>`) + table(["", "Event", "Summary", "Status", ""], rows);
+    $("#confSettings").onsubmit = ev => saveForm(ev, "Saving page…", "Conference page saved", async () => {
+      const body = Object.fromEntries(new FormData(ev.target).entries());
+      await api("/api/conference/settings", { method: "PUT", body });
+      return pageConference;
+    });
+    const open = item => multipartForm(item ? "Edit highlight" : "New highlight",
+      field("Title", "title", item?.title || "") +
+      field("Tag", "tag", item?.tag || "Conference") +
+      field("Summary", "summary", item?.summary || "", "textarea") +
+      field("Link", "linkUrl", item?.linkUrl || "/contact.html") +
+      `<label>Visible <select name="active"><option value="true" ${item?.active !== false ? "selected" : ""}>Yes</option><option value="false">No</option></select></label>` +
+      (item?.imageUrl ? currentFile({ imagePath: item.imageUrl }) : "") +
+      field(item ? "Replace image" : "Image", "image", "", "file"),
+      ev => saveForm(ev, "Saving highlight…", "Highlight saved", async () => {
+        const fd = new FormData(ev.target);
+        if (!item && !fd.get("image")?.size) throw new Error("Choose an image");
+        if (item && !fd.get("image")?.size) fd.delete("image");
+        await api(item ? "/api/conference/highlights/" + item.id : "/api/conference/highlights", { method: item ? "PUT" : "POST", form: true, body: fd });
+        return pageConference;
+      }));
+    view.onclick = async e => {
+      const btn = buttonFrom(e);
+      if ("create" in btn.dataset) return open(null);
+      if (btn.dataset.edit) return open((highlightsRes.data || []).find(item => String(item.id) === btn.dataset.edit));
+      if (btn.dataset.del && await confirmDelete("/api/conference/highlights/" + btn.dataset.del, "highlight")) pageConference();
+    };
+  }
+
+  async function pageConferenceRequests() {
+    const type = new URLSearchParams(location.hash.split("?")[1] || "").get("type") || "";
+    const res = await api("/api/conference/requests" + (type ? "?type=" + encodeURIComponent(type) : ""));
+    const labels = { TABLE: "Book a table", HOST: "Host my conference", SPONSOR: "Become a sponsor", NEWSLETTER: "Newsletter" };
+    const filters = ["", "TABLE", "HOST", "SPONSOR", "NEWSLETTER"].map(value => `<button type="button" class="mini ${type === value ? "on" : ""}" data-type="${value}">${value ? labels[value] : "All forms"}</button>`).join("");
+    const rows = (res.data || []).map(item => `<tr>
+      <td>${pill(labels[item.type] || item.type, "navy")}</td>
+      <td><b>${escape(item.name)}</b><div style="color:var(--muted)">${escape(item.email)}</div></td>
+      <td>${escape(item.phone || "—")}</td>
+      <td>${escape(item.company || "—")}</td>
+      <td>${escape(item.message || "—")}</td>
+      <td>${fmt(item.createdAt)}</td>
+      <td><button class="mini danger" data-del="${item.id}">Delete</button></td>
+    </tr>`).join("");
+    view.innerHTML = toolbar("Conference forms") + `<div class="filters" style="margin-bottom:14px">${filters}</div>` + table(["Form", "Person", "Phone", "Company", "Message", "Date", ""], rows);
+    view.onclick = async e => {
+      const btn = buttonFrom(e);
+      if (btn.dataset.type != null && !btn.dataset.del) {
+        location.hash = btn.dataset.type ? "#/conference-requests?type=" + btn.dataset.type : "#/conference-requests";
+        return;
+      }
+      if (btn.dataset.del && await confirmDelete("/api/conference/requests/" + btn.dataset.del, "request")) pageConferenceRequests();
+    };
+  }
+
+  async function pageInsights() {
+    const res = await api("/api/insights");
+    const settings = res.data?.settings || {};
+    const metrics = res.data?.metrics || [];
+    const rows = metrics.map(item => `<tr>
+      <td>${item.logoUrl ? mediaCell(item.logoUrl) : ""}</td>
+      <td>${escape(item.kind)}</td>
+      <td><b>${escape(item.name)}</b></td>
+      <td>${Number(item.metricValue || 0).toLocaleString("en-US")}</td>
+      <td><span class="swatch" style="background:${escape(item.color || "#ccc")}"></span></td>
+      <td><div class="row-actions"><button type="button" class="mini" data-edit="${item.id}">Edit</button><button class="mini danger" data-del="${item.id}">Delete</button></div></td>
+    </tr>`).join("");
+    view.innerHTML = `<form id="insightSettings" class="card form-grid">
+      <h2 class="full">Insights page</h2>
+      <p class="full" style="color:var(--muted);margin:-6px 0 12px">The coverage map stays on the page. Everything else here is what visitors see.</p>
+      ${field("Title", "landingTitle", settings.landingTitle || "")}
+      ${field("Tagline", "landingTag", settings.landingTag || "", "textarea")}
+      ${field("Introduction", "landingBody", settings.landingBody || "", "textarea")}
+      ${field("Reporting period", "period", settings.period || "")}
+      ${field("Audience total", "audienceLabel", settings.audienceLabel || "")}
+      ${field("Engagement total", "engagementLabel", settings.engagementLabel || "")}
+      ${field("Media plays total", "playsLabel", settings.playsLabel || "")}
+      ${field("Source line", "sourceLine", settings.sourceLine || "", "textarea")}
+      <div class="modal-actions full"><button type="submit" class="btn">Save page</button></div>
+    </form>` + toolbar("Station statistics", `<button type="button" class="btn" data-create style="width:auto">Add station</button>`)
+      + table(["", "Chart", "Station", "Value", "Colour", ""], rows);
+    $("#insightSettings").onsubmit = ev => saveForm(ev, "Saving insights…", "Insights saved", async () => {
+      const body = Object.fromEntries(new FormData(ev.target).entries());
+      await api("/api/insights/settings", { method: "PUT", body });
+      return pageInsights;
+    });
+    const open = item => multipartForm(item ? "Edit station" : "Add station",
+      `<label>Chart<select name="kind"><option ${item?.kind === "AUDIENCE" ? "selected" : ""}>AUDIENCE</option><option ${item?.kind === "ENGAGEMENT" ? "selected" : ""}>ENGAGEMENT</option><option ${item?.kind === "PLAYS" ? "selected" : ""}>PLAYS</option></select></label>` +
+      field("Station", "name", item?.name || "") +
+      field("Value", "metricValue", item?.metricValue ?? "", "number") +
+      field("Colour", "color", item?.color || "#196232", "color") +
+      (item?.logoUrl ? currentFile({ imagePath: item.logoUrl }) : "") +
+      field(item ? "Replace logo" : "Logo", "logo", "", "file"),
+      ev => saveForm(ev, "Saving statistic…", "Statistic saved", async () => {
+        const fd = new FormData(ev.target);
+        const color = ev.target.querySelector("[data-color=color]");
+        if (color) fd.set("color", color.value);
+        if (!fd.get("logo")?.size) fd.delete("logo");
+        await api(item ? "/api/insights/metrics/" + item.id : "/api/insights/metrics", { method: item ? "PUT" : "POST", form: true, body: fd });
+        return pageInsights;
+      }));
+    view.onclick = async e => {
+      const btn = buttonFrom(e);
+      if ("create" in btn.dataset) return open(null);
+      if (btn.dataset.edit) return open(metrics.find(item => String(item.id) === btn.dataset.edit));
+      if (btn.dataset.del && await confirmDelete("/api/insights/metrics/" + btn.dataset.del, "statistic")) pageInsights();
+    };
+  }
+
+  async function pageBrandDesk() {
+    const [brandsRes, offersRes] = await Promise.all([
+      api("/api/brands"),
+      api("/api/offers").catch(() => ({ data: [] }))
+    ]);
+    const offers = offersRes.data || [];
+    const chosen = decodeURIComponent(location.hash.split("/")[2] || "");
+    const fromOffers = [];
+    offers.forEach(item => {
+      if (!fromOffers.some(brand => brand.key === item.brandKey)) {
+        fromOffers.push({ key: item.brandKey || item.brandName, name: item.brandName, logo: item.brandLogoUrl || item.imageUrl });
+      }
+    });
+    const cards = fromOffers.map(brand => `<button type="button" class="brand-pick ${chosen === brand.key ? "on" : ""}" data-pick="${escape(brand.key)}">${brand.logo ? `<img src="${escape(FM.fileUrl(brand.logo))}" alt="">` : ""}<b>${escape(brand.name)}</b><small>${offers.filter(item => item.brandKey === brand.key).length} offers</small></button>`).join("");
+    const shown = chosen ? offers.filter(item => item.brandKey === chosen) : [];
+    const rows = shown.map(item => `<tr><td>${mediaCell(item.imageUrl)}</td><td><b>${escape(item.title)}</b></td><td>${escape(item.category?.label || "")}</td><td><a class="mini" href="#/offers/${encodeURIComponent(item.brandName)}">Manage</a></td></tr>`).join("");
+    const catalog = (brandsRes.data || []).map(item => `<tr><td>${escape(item.name)}</td><td>${item.active !== false ? pill("Active","green") : pill("Off","amber")}</td><td><div class="row-actions"><button type="button" class="mini" data-edit="${item.id}">Edit</button><button class="mini danger" data-del="${item.id}">Delete</button></div></td></tr>`).join("");
+    view.innerHTML = toolbar("Brands", `<button type="button" class="btn" data-create style="width:auto">Add form brand</button>`)
+      + `<div class="card"><h2>Choose a brand</h2><p style="color:var(--muted);margin:-6px 0 14px">Offers sit with the brand they belong to.</p><div class="brand-board">${cards || `<p class="empty">Offers appear here once they are published.</p>`}</div></div>`
+      + (chosen ? `<div class="card"><h2>${escape(fromOffers.find(brand => brand.key === chosen)?.name || "Offers")}</h2>${table(["", "Offer", "Category", ""], rows)}</div>` : "")
+      + `<div class="card"><h2>Brands used on forms</h2>${table(["Name", "Status", ""], catalog)}</div>`;
+    view.onclick = async e => {
+      const btn = buttonFrom(e);
+      if (btn.dataset.pick) {
+        location.hash = "#/brands/" + encodeURIComponent(btn.dataset.pick);
+        return;
+      }
+      if ("create" in btn.dataset || btn.dataset.edit) {
+        const item = btn.dataset.edit ? (brandsRes.data || []).find(brand => String(brand.id) === btn.dataset.edit) : null;
+        catalogForm({ path: "/api/brands", noun: "brand" }, item);
+        const previous = $("#mform").onsubmit;
+        $("#mform").onsubmit = ev => {
+          const result = previous(ev);
+          return result;
+        };
+        return;
+      }
+      if (btn.dataset.del && await confirmDelete("/api/brands/" + btn.dataset.del, "brand")) pageBrandDesk();
+    };
+  }
+
+  async function pageDepartments() {
+    const res = await api("/api/access/departments");
+    const rows = (res.data || []).map(item => `<tr><td><b>${escape(item.name)}</b></td><td>${escape(item.description || "")}</td><td><div class="row-actions"><button type="button" class="mini" data-edit="${item.id}">Edit</button><button class="mini danger" data-del="${item.id}">Delete</button></div></td></tr>`).join("");
+    view.innerHTML = toolbar("Departments", `<button type="button" class="btn" data-create style="width:auto">Add department</button>`) + table(["Department", "Description", ""], rows);
+    const open = item => {
+      openModal(`<h2>${item ? "Edit department" : "New department"}</h2><form id="mform">${field("Name", "name", item?.name || "")}${field("Description", "description", item?.description || "", "textarea")}<div class="modal-actions"><button type="button" class="ghost" data-close>Cancel</button><button type="submit">Save</button></div></form>`);
+      $("#mform").onsubmit = ev => saveForm(ev, "Saving department…", "Department saved", async () => {
+        const body = Object.fromEntries(new FormData(ev.target).entries());
+        await api(item ? "/api/access/departments/" + item.id : "/api/access/departments", { method: item ? "PUT" : "POST", body });
+        return pageDepartments;
+      });
+    };
+    view.onclick = async e => {
+      const btn = buttonFrom(e);
+      if ("create" in btn.dataset) return open(null);
+      if (btn.dataset.edit) return open((res.data || []).find(item => String(item.id) === btn.dataset.edit));
+      if (btn.dataset.del && await confirmDelete("/api/access/departments/" + btn.dataset.del, "department")) pageDepartments();
+    };
+  }
+
+  async function pageAccessRoles() {
+    const [rolesRes, catalogRes] = await Promise.all([api("/api/access/roles"), api("/api/access/catalog")]);
+    const rows = (rolesRes.data || []).map(item => `<tr><td><b>${escape(item.name)}</b><div style="color:var(--muted)">${escape(item.description || "")}</div></td><td>${(item.permissions || []).length} areas</td><td><div class="row-actions"><button type="button" class="mini" data-edit="${item.id}">Edit</button><button class="mini danger" data-del="${item.id}">Delete</button></div></td></tr>`).join("");
+    view.innerHTML = toolbar("Roles", `<button type="button" class="btn" data-create style="width:auto">Add role</button>`) + table(["Role", "Access", ""], rows);
+    const open = item => {
+      const selected = new Set(item?.permissions || []);
+      openModal(`<h2>${item ? "Edit role" : "New role"}</h2><form id="mform" class="form-grid">${field("Name", "name", item?.name || "")}${field("Description", "description", item?.description || "", "textarea")}${accessBoard(catalogRes.data, selected, "Tick the areas this role should include.")}<div class="modal-actions full"><button type="button" class="ghost" data-close>Cancel</button><button type="submit">Save</button></div></form>`, true);
+      bindAccessBoard($("#mform"));
+      $("#mform").onsubmit = ev => saveForm(ev, "Saving role…", "Role saved", async () => {
+        const form = ev.target;
+        const body = {
+          name: form.name.value,
+          description: form.description.value,
+          permissions: [...form.querySelectorAll("input[name=perm]:checked")].map(box => box.value)
+        };
+        await api(item ? "/api/access/roles/" + item.id : "/api/access/roles", { method: item ? "PUT" : "POST", body });
+        return pageAccessRoles;
+      });
+    };
+    view.onclick = async e => {
+      const btn = buttonFrom(e);
+      if ("create" in btn.dataset) return open(null);
+      if (btn.dataset.edit) return open((rolesRes.data || []).find(item => String(item.id) === btn.dataset.edit));
+      if (btn.dataset.del && await confirmDelete("/api/access/roles/" + btn.dataset.del, "role")) pageAccessRoles();
+    };
+  }
+
   const pages = {
     overview: pageOverview,
+    testimonials: pageTestimonials,
+    offers: pageOffers,
+    "offer-enquiries": pageOfferEnquiries,
+    conference: pageConference,
+    "conference-requests": pageConferenceRequests,
+    insights: pageInsights,
+    departments: pageDepartments,
+    "access-roles": pageAccessRoles,
     leads: pageLeads,
     contacts: pageContacts,
     audits: pageAudits,
@@ -1131,8 +1696,9 @@
 
   async function route() {
     if (!state.token) return;
-    const hash = (location.hash || "#/overview").replace(/^#\/?/, "");
-    const [id, extra] = hash.split("/");
+    const raw = (location.hash || "#/overview").replace(/^#\/?/, "");
+    const path = raw.split("?")[0];
+    const [id, extra] = path.split("/");
     setActive(id || "overview");
     view.innerHTML = `<div class="view-loading">Loading…</div>`;
     try {
@@ -1179,7 +1745,7 @@
     state.user = user();
     $("#login").hidden = true;
     $("#shell").hidden = false;
-    $("#who").textContent = (state.user?.fullName || "") + " · " + (state.user?.role || "");
+    $("#who").textContent = (state.user?.fullName || "") + " · " + personLabel(state.user);
     renderNav();
     route();
   }

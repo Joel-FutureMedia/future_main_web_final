@@ -1,7 +1,10 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { offerRow } from '../lib/latest-offers.mjs';
+import { offerRow, offerSlug } from '../lib/latest-offers.mjs';
 const logosRoot = "/assets/Logos";
+function latest(brandId: string, title: string, line: string, icon: string) {
+  return [title, line, `/offers.html#${brandId}/${offerSlug(title)}`, icon, "contain"];
+}
 const brands = [
   {
     id: "specials", color: "#7A2D86", panel: "#8F9C4A", name: "specials.na",
@@ -9,11 +12,9 @@ const brands = [
     person: "/assets/Digital/7_Specials/FM_Brands_Specials_Hero.webp",
     copy: "Promote your offers on Specials.na and reach shoppers looking for deals across Namibia.",
     offers: [
-      offerRow("fresh-fm", "What’s for Lunch?", `${logosRoot}/fm_web_scroll_specials.png`),
-      offerRow("fresh-fm", "Too Good To Be True", `${logosRoot}/fm_web_scroll_specials.png`),
-      offerRow("99fm", "Sweet Escape", `${logosRoot}/fm_web_scroll_specials.png`),
-      offerRow("fresh-fm", "The Joybox", `${logosRoot}/fm_web_scroll_specials.png`),
-      offerRow("fresh-fm", "Quiz Master", `${logosRoot}/fm_web_scroll_specials.png`)
+      latest("specials", "List Your Offers", "Get seen by thousands of Namibian deal-seekers.", `${logosRoot}/fm_web_scroll_specials.png`),
+      latest("specials", "Specials.na Activation", "Let our team engage with shoppers at your premises.", `${logosRoot}/fm_web_scroll_specials.png`),
+      latest("specials", "Shopper Report", "Ask Namibian shoppers about their preferences & perspectives.", `${logosRoot}/fm_web_scroll_specials.png`)
     ]
   },
   {
@@ -22,31 +23,27 @@ const brands = [
     person: "/assets/Digital/8_Shop%20Beat/FM_Brands_Shopbeat_Hero.webp",
     copy: "Reach shoppers in store with ShopBeat, putting your brand in the aisle where buying decisions happen.",
     offers: [
-      offerRow("fresh-fm", "Fresh Fridays", `${logosRoot}/fm_web_scroll_shopbeat.png`),
-      offerRow("omulunga", "Taste of Home", `${logosRoot}/fm_web_scroll_shopbeat.png`),
-      offerRow("fresh-fm", "The Fresh Hitlist", `${logosRoot}/fm_web_scroll_shopbeat.png`),
-      offerRow("radiowave", "Millennial Mixtape", `${logosRoot}/fm_web_scroll_shopbeat.png`),
-      offerRow("radiowave", "Sugar Radio Show", `${logosRoot}/fm_web_scroll_shopbeat.png`)
+      latest("shopbeat", "Book a demo", "Hear and see Shop Beat in action in your store.", `${logosRoot}/fm_web_scroll_shopbeat.png`),
+      latest("shopbeat", "Silver Production Bundle", "5 x audio messages tailored to your store or promotions.", `${logosRoot}/fm_web_scroll_shopbeat.png`),
+      latest("shopbeat", "Gold Production Bundle", "10 x audio messages tailored to your store or promotions.", `${logosRoot}/fm_web_scroll_shopbeat.png`)
     ]
   },
   {
     id: "entryfy", color: "#241548", panel: "#E39B78", name: "Entryfy",
     logo: `${logosRoot}/fm_web_scroll_entryfy.png`,
-    person: "/assets/Digital/9_Entryfy/FM_Brands_Entryfy_Hero.webp",
-    copy: "Invite customers to enter competitions through Entryfy and grow engagement around your brand.",
+    person: "/assets/newpicupdates/FM_Brands_Entryfy_Hero.png",
+    copy: "Entryfy helps brands create engaging consumer campaigns that are easy to enter, simple to manage and built to generate valuable customer insights. Whether through WhatsApp, receipt-based promotions or interactive online games, Entryfy streamlines campaign execution from entry to reporting.",
     offers: [
-      offerRow("radiowave", "Pop Quiz", `${logosRoot}/fm_web_scroll_entryfy.png`),
-      offerRow("fresh-fm", "Quiz Master", `${logosRoot}/fm_web_scroll_entryfy.png`),
-      offerRow("fresh-fm", "Who Said That?", `${logosRoot}/fm_web_scroll_entryfy.png`),
-      offerRow("fresh-fm", "Mystery Clip", `${logosRoot}/fm_web_scroll_entryfy.png`),
-      offerRow("99fm", "Lost and Found", `${logosRoot}/fm_web_scroll_entryfy.png`)
+      latest("entryfy", "Gamification", "Engage audiences with a fun game customized to look and feel like your brand.", `${logosRoot}/fm_web_scroll_entryfy.png`),
+      latest("entryfy", "WhatsApp Bot Entry", "Easy, low-friction competition entries.", `${logosRoot}/fm_web_scroll_entryfy.png`),
+      latest("entryfy", "Receipt Validation", "Automated validation of receipts into 'buy & win' contests.", `${logosRoot}/fm_web_scroll_entryfy.png`)
     ]
   },
   {
     id: "propertynews", color: "#9C2D58", panel: "#E23B3B", name: "Property News",
     logo: `${logosRoot}/fm_web_scroll_propnews.png`,
     person: "/assets/Digital/10_Property%20News/PropertyNews%20Namibia%20Laptop%20Mockup.webp",
-    copy: "Connect with people exploring Namibia’s property market through Property News Online.",
+    copy: "For over 23 years, Namibia’s most trusted source for property marketing, connecting buyers, sellers, and investors both locally and internationally.",
     offers: [
       offerRow("fresh-fm", "Real Estate Breakfast", `${logosRoot}/fm_web_scroll_propnews.png`),
       offerRow("fresh-fm", "The Business Corner", `${logosRoot}/fm_web_scroll_propnews.png`),
@@ -57,7 +54,7 @@ const brands = [
   }
 ];
 ---
-<Layout title="The network | Digital Brands | Future Media" bodyClass="brands digital" preload="/assets/Digital/FM_Brands_Digital_Intro_Personality.webp">
+<Layout title="The network | Digital Brands | Future Media" bodyClass="brands digital" preload="/assets/newpicupdates/FM_Brands_Digital_Intro_Personality.png">
 <div class="branddeck" style="--n:5">
 <div class="brandstage">
 <section class="slide bintro on" id="network">
@@ -68,7 +65,7 @@ const brands = [
     <p>Reach shoppers in store with ShopBeat, promote your offers on Specials.na, invite customers to enter competitions through Entryfy and connect with people exploring Namibia’s property market through Property News Online.</p>
   </div>
   <div class="intro-person-wrap">
-    <img class="intro-person" src="/assets/Digital/FM_Brands_Digital_Intro_Personality.webp" alt="" decoding="async" fetchpriority="high">
+    <img class="intro-person" src="/assets/newpicupdates/FM_Brands_Digital_Intro_Personality.png" alt="" decoding="async" fetchpriority="high">
   </div>
   <a class="scroll-cue" href={`#${brands[0].id}`}>
     <span class="scroll-arrow" aria-hidden="true"></span>

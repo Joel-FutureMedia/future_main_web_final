@@ -2,10 +2,10 @@
 import Layout from '../layouts/Layout.astro';
 import { offerRow } from '../lib/latest-offers.mjs';
 const logo = "/assets/Logos/fm_web_scroll_promo.png";
-const person = "/assets/Digital/11_PromoBasket/Gemini_Generated_Image_165gx165gx165gx1.webp";
-const landingPerson = "/assets/outdoor/Promobasket_Landing_Hero.png";
-const landingBg = "/assets/landingpage_image.webp";
-const copy = "Put your brand on display at outdoor events, exhibitions and promotions across Namibia. Help people find your stand with branded banners and gazebos, make your team easy to spot in matching apparel, and give visitors something useful to take home with branded stationery and promotional items.";
+const person = "/assets/newpicupdates/FM_Brands_Promobasket_Intro_Hero.png";
+const sectionPhoto = "/assets/newpicupdates/FM_Brands_Promobasket_Hero.png";
+const landingBg = "/assets/Digital/11_PromoBasket/FM_Brands_Promobasket_Background.png";
+const copy = "Your number one choice for Branded Clothing and Promotional Gifting, with a footprint across the African continent.";
 const offers = [
   offerRow("fresh-fm", "Fresh Fridays Outside", logo),
   offerRow("fresh-fm", "Fresh Fridays", logo),
@@ -37,7 +37,7 @@ const features = [
   }
 ];
 ---
-<Layout title="Outdoor & Promotions | Future Media" bodyClass="brands digital outdoor" preload={landingPerson}>
+<Layout title="Outdoor & Promotions | Future Media" bodyClass="brands digital outdoor" preload={person}>
 <div class="branddeck" style="--n:2">
 <div class="brandstage">
 <section class="slide bintro on" id="network">
@@ -46,10 +46,10 @@ const features = [
     <p class="eyebrow seo-only">Outdoor &amp; Promotions</p>
     <h1>Promobasket</h1>
     <p class="page-tag">Where good brands go to look great.</p>
-    <p>Put your brand on display at outdoor events, exhibitions and promotions across Namibia. Help people find your stand with branded banners and gazebos, make your team easy to spot in matching apparel, and give visitors something useful to take home with branded stationery and promotional items.</p>
+    <p>{copy}</p>
   </div>
   <div class="intro-person-wrap">
-    <img class="intro-person" src={landingPerson} alt="" decoding="async" fetchpriority="high">
+    <img class="intro-person" src={person} alt="" decoding="async" fetchpriority="high">
   </div>
   <a class="scroll-cue" href="#promobasket">
     <span class="scroll-arrow" aria-hidden="true"></span>
@@ -58,7 +58,7 @@ const features = [
 </section>
 
 <section class="slide brand" id="promobasket" style="--c:#8A2040;--panel:#D42A42">
-  <img class="personality" alt="" decoding="async" data-src={person}>
+  <img class="personality" alt="" decoding="async" data-src={sectionPhoto}>
   <div class="bwrap">
     <div class="bmain">
       <img class="blogo" decoding="async" src={logo} alt="PromoBasket">

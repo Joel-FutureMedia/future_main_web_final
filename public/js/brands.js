@@ -116,6 +116,10 @@ if (deck && slides.length) {
     go(Math.round(p * (slides.length - 1)), true);
   }, { passive: true });
   window.addEventListener("wheel", event => {
+    if (document.body.classList.contains("watch-open")) {
+      if (!event.target.closest(".watch-dialog")) event.preventDefault();
+      return;
+    }
     if (event.target.closest(".rows, .panel")) return;
     const box = deck.getBoundingClientRect();
     const inside = box.top <= 2 && box.bottom >= window.innerHeight - 2;
@@ -129,6 +133,7 @@ if (deck && slides.length) {
   let touchY = 0;
   window.addEventListener("touchstart", event => { touchY = event.touches[0].clientY; }, { passive: true });
   window.addEventListener("touchend", event => {
+    if (document.body.classList.contains("watch-open")) return;
     const box = deck.getBoundingClientRect();
     if (box.top > 2 || box.bottom < window.innerHeight - 2) return;
     const delta = touchY - event.changedTouches[0].clientY;
@@ -147,5 +152,257 @@ if (deck && slides.length) {
       event.preventDefault();
       go(next, false);
     });
+  });
+}
+
+const watchButton = document.querySelector("[data-watch='oneafrica']");
+if (watchButton) {
+  const STATUS = {
+    LIVE: "Live",
+    STARTING: "Starting",
+    UPCOMING: "Up next",
+    REPLAY: "Replay",
+    OFFLINE: "Offline",
+    UNAVAILABLE: "Unavailable"
+  };
+
+  function broadcastApiBase() {
+    const host = location.hostname;
+    if (host === "localhost" || host === "127.0.0.1") return "http://localhost:8980";
+    return (window.FM && window.FM.base) || "https://api.fulcrum.com.na";
+  }
+
+  const overlay = document.createElement("div");
+  overlay.className = "watch-overlay";
+  overlay.hidden = true;
+  overlay.innerHTML = `
+    <div class="watch-dialog" role="dialog" aria-modal="true" aria-labelledby="watchTitle">
+      <div class="watch-head">
+        <div class="watch-brand">
+          <img src="/assets/Brandlogos/oneafrica.webp" alt="">
+          <div>
+            <p class="watch-kicker"><span class="watch-badge" id="watchBadge">Live</span> One Africa</p>
+            <h2 id="watchTitle">One Africa</h2>
+            <p class="watch-desc" id="watchDesc" hidden></p>
+          </div>
+        </div>
+        <button type="button" class="watch-close" id="watchClose">
+          <span aria-hidden="true">×</span>
+          Close
+        </button>
+      </div>
+      <div class="watch-stage" id="watchStage">
+        <div class="watch-loading" id="watchLoading">Opening the live stream…</div>
+        <iframe class="watch-frame" id="watchFrame" title="One Africa live stream" hidden
+          allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+        <div class="watch-empty" id="watchEmpty" hidden><p></p></div>
+      </div>
+    </div>`;
+  document.body.appendChild(overlay);
+
+  const badge = overlay.querySelector("#watchBadge");
+  const title = overlay.querySelector("#watchTitle");
+  const desc = overlay.querySelector("#watchDesc");
+  const stage = overlay.querySelector("#watchStage");
+  const loading = overlay.querySelector("#watchLoading");
+  const frame = overlay.querySelector("#watchFrame");
+  const empty = overlay.querySelector("#watchEmpty");
+  const closeBtn = overlay.querySelector("#watchClose");
+  let lastFocus = null;
+  let session = 0;
+
+  function setBadge(status) {
+    const key = STATUS[status] ? status : "UNAVAILABLE";
+    badge.textContent = STATUS[key];
+    badge.className = "watch-badge is-" + key.toLowerCase();
+  }
+
+  function stopPlayer() {
+    frame.hidden = true;
+    frame.removeAttribute("src");
+    stage.style.backgroundImage = "";
+  }
+
+  function closeWatch() {
+    if (overlay.hidden) return;
+    session += 1;
+    stopPlayer();
+    overlay.hidden = true;
+    document.body.classList.remove("watch-open");
+    if (lastFocus) lastFocus.focus();
+  }
+
+  function showMessage(status, heading, message) {
+    setBadge(status);
+    title.textContent = heading || "One Africa";
+    desc.hidden = true;
+    loading.hidden = true;
+    stopPlayer();
+    empty.hidden = false;
+    empty.querySelector("p").textContent = message || "The live stream could not be opened.";
+  }
+
+  async function loadStream() {
+    const response = await fetch(broadcastApiBase() + "/api/broadcasts/live", {
+      headers: { Accept: "application/json" }
+    });
+    const payload = await response.json().catch(() => ({}));
+    if (!response.ok || !payload.data) {
+      throw new Error(payload.message || "The live stream could not be reached.");
+    }
+    return payload.data;
+  }
+
+  function openWatch(data) {
+    const status = data.status || "UNAVAILABLE";
+    setBadge(status);
+    title.textContent = data.name || "One Africa";
+    if (data.description) {
+      desc.hidden = false;
+      desc.textContent = data.description;
+    } else if (data.message && status !== "LIVE") {
+      desc.hidden = false;
+      desc.textContent = data.message;
+    } else {
+      desc.hidden = true;
+    }
+    if (!data.playable || !data.embedUrl) {
+      showMessage(status, data.name, data.message || "One Africa is not live right now.");
+      return;
+    }
+    empty.hidden = true;
+    loading.hidden = false;
+    loading.textContent = status === "LIVE" ? "Opening the live stream…" : "Opening the broadcast…";
+    if (data.previewUrl) stage.style.backgroundImage = `url("${data.previewUrl}")`;
+    frame.hidden = false;
+    frame.src = data.embedUrl;
+  }
+
+  frame.addEventListener("load", () => {
+    if (frame.getAttribute("src")) loading.hidden = true;
+  });
+
+  watchButton.addEventListener("click", async () => {
+    const ticket = ++session;
+    lastFocus = watchButton;
+    overlay.hidden = false;
+    document.body.classList.add("watch-open");
+    setBadge("LIVE");
+    title.textContent = "One Africa";
+    desc.hidden = true;
+    empty.hidden = true;
+    loading.hidden = false;
+    loading.textContent = "Opening the live stream…";
+    stopPlayer();
+    closeBtn.focus();
+    try {
+      const data = await loadStream();
+      if (ticket !== session || overlay.hidden) return;
+      watchButton.classList.toggle("is-live", !!data.live);
+      openWatch(data);
+    } catch (error) {
+      if (ticket !== session || overlay.hidden) return;
+      showMessage("UNAVAILABLE", "One Africa", error.message || "The live stream could not be reached. Please try again.");
+    }
+  });
+
+  closeBtn.addEventListener("click", closeWatch);
+  overlay.addEventListener("click", event => {
+    if (event.target === overlay) closeWatch();
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && !overlay.hidden) closeWatch();
+  });
+
+  loadStream().then(data => {
+    watchButton.classList.toggle("is-live", !!data.live);
+  }).catch(() => {});
+}
+
+const listenButtons = [...document.querySelectorAll("[data-listen]")];
+if (listenButtons.length) {
+  const overlay = document.createElement("div");
+  overlay.className = "watch-overlay";
+  overlay.hidden = true;
+  overlay.innerHTML = `
+    <div class="watch-dialog is-radio" role="dialog" aria-modal="true" aria-labelledby="listenTitle">
+      <div class="watch-head">
+        <div class="watch-brand">
+          <img id="listenLogo" alt="">
+          <div>
+            <p class="watch-kicker"><span class="watch-badge is-live" id="listenBadge">Live</span> <span id="listenKicker">Radio</span></p>
+            <h2 id="listenTitle">Radio</h2>
+            <p class="watch-desc">Hit play to listen live.</p>
+          </div>
+        </div>
+        <button type="button" class="watch-close" id="listenClose">
+          <span aria-hidden="true">×</span>
+          Close
+        </button>
+      </div>
+      <div class="watch-stage">
+        <div class="watch-loading" id="listenLoading">Opening the station…</div>
+        <iframe class="watch-frame" id="listenFrame" title="Live radio" hidden
+          referrerpolicy="origin" allow="autoplay"></iframe>
+      </div>
+    </div>`;
+  document.body.appendChild(overlay);
+
+  const dialog = overlay.querySelector(".watch-dialog");
+  const frame = overlay.querySelector("#listenFrame");
+  const loading = overlay.querySelector("#listenLoading");
+  const closeBtn = overlay.querySelector("#listenClose");
+  const logo = overlay.querySelector("#listenLogo");
+  const title = overlay.querySelector("#listenTitle");
+  const kicker = overlay.querySelector("#listenKicker");
+  let lastFocus = null;
+
+  function stopRadio() {
+    frame.hidden = true;
+    frame.src = "about:blank";
+    frame.removeAttribute("src");
+  }
+
+  function closeListen() {
+    if (overlay.hidden) return;
+    stopRadio();
+    overlay.hidden = true;
+    document.body.classList.remove("watch-open");
+    if (lastFocus) lastFocus.focus();
+  }
+
+  function openListen(button) {
+    const name = button.dataset.name || "Radio";
+    const stream = button.dataset.stream;
+    if (!stream) return;
+    lastFocus = button;
+    dialog.style.setProperty("--radio", button.dataset.color || "#e30a7f");
+    logo.src = button.dataset.logo || "";
+    logo.alt = "";
+    kicker.textContent = name;
+    title.textContent = name;
+    frame.title = name + " live radio";
+    loading.hidden = false;
+    loading.textContent = "Opening " + name + "…";
+    frame.hidden = false;
+    frame.src = "https://iframe.iono.fm/s/" + stream + "?layout=modern";
+    overlay.hidden = false;
+    document.body.classList.add("watch-open");
+    closeBtn.focus();
+  }
+
+  frame.addEventListener("load", () => {
+    if (frame.getAttribute("src") && frame.getAttribute("src") !== "about:blank") loading.hidden = true;
+  });
+
+  listenButtons.forEach(button => {
+    button.addEventListener("click", () => openListen(button));
+  });
+  closeBtn.addEventListener("click", closeListen);
+  overlay.addEventListener("click", event => {
+    if (event.target === overlay) closeListen();
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && !overlay.hidden) closeListen();
   });
 }

@@ -9,26 +9,26 @@ const brands = [
     bg: `${root}/One%20Africa/FM_Brands_One_BG.jpg`,
     person: `${root}/One%20Africa/FM_Brands_One_Personality.webp`,
     map: `${root}/One%20Africa/FM_Brands_One_Map.svg`,
-    copy: "One Africa Television brings Namibians news, drama, sport and entertainment on DStv and local free-to-air platforms. Stories told in a voice audiences recognise as their own.",
+    copy: "Namibia’s largest Independent video platform (tv & streaming) that connects audiences through diverse, authentic and entertaining content. Content that is produced not only globally, but more importantly locally, for Namibians, by Namibians.",
     f: 46, m: 54, lsm: "6 to 10",
     offers: brandRows("oneafrica", 5, "/assets/Brandlogos/oneafrica.webp")
   },
   {
     id: "99fm", color: "#e30a7f", name: "99FM", logo: "/assets/Brandlogos/99fm.webp",
     bg: `${root}/99FM/FM_Brands_99_BG.webp`,
-    person: `${root}/99FM/FM_Brands_99_Personality.webp`,
+    person: `${root}/99FM/FM_Brands_99_Personality.png`,
     map: `${root}/99FM/FM_Brands_99_Map.svg`,
-    copy: "99FM reaches people driven by economic, social, and personal advancement, with uplifting talk and Hip-Hop, Afro, and RnB.",
-    f: 48, m: 52, lsm: "7 to 10",
+    copy: "A hub for success seekers, voted Namibia’s Favourite English station, connecting brands to ambitious urban listeners aiming for personal and professional growth. For over 25 years 99FM has inspired Namibians to live big.",
+    f: 48, m: 52, lsm: "7 to 10", listen: "484",
     offers: brandRows("99fm", 5, "/assets/Brandlogos/99fm.webp")
   },
   {
     id: "nova", color: "#1e8dc5", name: "Nova FM", logo: "/assets/Brandlogos/novafm.webp",
     bg: `${root}/Nova/FM_Brands_Noova_BG.jpeg`,
-    person: `${root}/Nova/FM_Brands_Nova_Personality.webp`,
+    person: "/assets/newpicupdates/FM_Brands_Nova_Personality.png",
     map: `${root}/Nova/FM_Brands_Nova_Map.svg`,
-    copy: "Nova FM is pop, R&B and lifestyle talk for young professionals. A strong home for fashion, finance, tech and entertainment brands.",
-    f: 55, m: 45, lsm: "6 to 10",
+    copy: "Engaging an affluent and internationally connected audience with a blend of news, sports, and offers the biggest Pop and Rock hits from the past four decades.",
+    f: 55, m: 45, lsm: "6 to 10", listen: "185",
     offers: brandRows("nova", 5, "/assets/Brandlogos/novafm.webp")
   },
   {
@@ -36,17 +36,17 @@ const brands = [
     bg: `${root}/Fresh/FM_Brands_Fresh_BG.jpeg`,
     person: `${root}/Fresh/FM_Brands_Fresh_Personality.webp`,
     map: `${root}/Fresh/FM_Brands_Fresh_Map.svg`,
-    copy: "Fresh FM plays the biggest hits, Afro house and party energy for a young, social audience. Built for beverages, retail, mobile and events.",
-    f: 45, m: 55, lsm: "5 to 9",
+    copy: "Fresh FM embodies the pulse of our thriving, educated, youthful nation, seeking progress, identity, and a promising future. Catering to an up-and-coming generation of leaders in business, politics, and society, our listeners possess the drive and disposable income to create their desired lifestyle.",
+    f: 45, m: 55, lsm: "5 to 9", listen: "192",
     offers: brandRows("fresh-fm", 5, "/assets/Brandlogos/freshfm.webp")
   },
   {
     id: "omulunga", color: "#0c6633", name: "Omulunga Radio", logo: "/assets/Brandlogos/omulungar.webp",
     bg: `${root}/Omulunga/FM_Brands_Omulunga_BG.jpeg`,
-    person: `${root}/Omulunga/FM_Brands_Omulunga_Personality.webp`,
+    person: `${root}/Omulunga/FM_Brands_Omulunga_Personality.png`,
     map: `${root}/Omulunga/FM_Brands_Omulunga_Map.svg`,
-    copy: "Omulunga Radio broadcasts in Oshiwambo, connecting families across the northern regions with local music, community news and cultural stories.",
-    f: 51, m: 49, lsm: "4 to 8",
+    copy: "Namibia’s largest commercial radio brand serves more than 900,000 Aawambo audience across its platforms, serving as a trusted community leader and effective marketing platform for Namibia’s most populous cultural community.",
+    f: 51, m: 49, lsm: "4 to 8", listen: "193",
     offers: brandRows("omulunga", 5, "/assets/Brandlogos/omulungar.webp")
   },
   {
@@ -54,8 +54,8 @@ const brands = [
     bg: `${root}/Radiowave/FM_Brands_Wave_BG.jpeg`,
     person: `${root}/Radiowave/FM_Brands_Wave_Personality.webp`,
     map: `${root}/Radiowave/FM_Brands_Wave_Map.svg`,
-    copy: "Radio Wave plays classic and contemporary favourites for working adults and decision makers through the workday.",
-    f: 49, m: 51, lsm: "7 to 10",
+    copy: "Namibia’s leading commercial station, playing the biggest international and regional hits of today. Innovative programming and events allows for multi-channel engagement of an affluent and cosmopolitan audience.",
+    f: 49, m: 51, lsm: "7 to 10", listen: "194",
     offers: brandRows("radiowave", 5, "/assets/Brandlogos/radiowave.webp")
   },
   {
@@ -63,7 +63,7 @@ const brands = [
     bg: `${root}/LearnOnOne/FM_Brands_LOO_BG.jpg`,
     person: `${root}/LearnOnOne/FM_Brands_LOO_Personality.webp`,
     map: `${root}/LearnOnOne/FM_Brands_LOO_Map.svg`,
-    copy: "Learn on One broadcasts free curriculum-based lessons for Pre-Primary, Primary and Secondary learners on One Africa and on-demand online. Endorsed by the Ministry of Education, Arts and Culture.",
+    copy: "This initiative offers Namibian children and adults access to free educational content through OneAfrica’s platforms. The LearnOnOne Foundation, a non-profit, works to extend learning opportunities to all.",
     f: 52, m: 48, lsm: "4 to 8",
     offers: [
       offerRow("oneafrica", "Akili & Me", learnLogo),
@@ -82,7 +82,7 @@ const brands = [
   <div class="bgimg" style="background-image:url(/assets/landingpage_image.webp)"></div>
   <div class="introcopy">
     <p class="eyebrow seo-only">The network</p>
-    <h1>Six Broadcast Brands.<br>One Powerful Network.</h1>
+    <h1>Seven Broadcast Brands.<br>One Powerful Network.</h1>
     <p>From the morning drive to the family living room, our broadcast network takes your brand into everyday life across Namibia. Five radio stations and one television brand connect you with people from all walks of life.</p>
   </div>
   <div class="intro-person-wrap">
@@ -107,6 +107,22 @@ const brands = [
         <div class="stat"><div class="gender" data-f={brand.f} data-m={brand.m}></div></div>
         <div class="stat"><span class="lsm">{brand.lsm}</span><small>LSM</small></div>
       </div>
+      {brand.id === "oneafrica" && (
+        <div class="watch-row">
+          <button type="button" class="watch-now" data-watch="oneafrica" aria-haspopup="dialog">
+            <span class="watch-play" aria-hidden="true"></span>
+            Watch Now
+          </button>
+        </div>
+      )}
+      {brand.listen && (
+        <div class="watch-row">
+          <button type="button" class="watch-now" data-listen={brand.id} data-stream={brand.listen} data-name={brand.name} data-logo={brand.logo} data-color={brand.color} aria-haspopup="dialog">
+            <span class="watch-play" aria-hidden="true"></span>
+            Listen Now
+          </button>
+        </div>
+      )}
     </div>
     <div class="panel" data-offers={JSON.stringify(brand.offers)}><div class="top"><h2>Latest Offers</h2></div><div class="rows"></div></div>
   </div>
