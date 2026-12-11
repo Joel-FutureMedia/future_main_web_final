@@ -148,6 +148,7 @@ header nav.open{display:flex;width:calc(100vw - 24px);right:auto}.burger{display
 header nav .drop:after{display:none}
 header nav .drop{width:100%}
 header nav .drop > a{width:100%;justify-content:space-between}
+header nav .drop > a:after{border-left-width:8px;border-right-width:8px;border-top-width:10px;opacity:1}
 header nav .menu,
 header nav .drop:hover .menu,
 header nav .drop:focus-within .menu,
@@ -408,12 +409,20 @@ body.print .outdoor-enquire{display:flex;justify-content:flex-start;margin-top:3
 .brandstage .slide,
 .brandstage .slide.on,
 .brandstage .slide.out{position:relative;inset:auto;width:auto;height:auto;min-height:0;opacity:1;visibility:visible;pointer-events:auto;animation:none}
+body.advertise .brandstage .slide.on.arrive::after{content:"";position:absolute;top:0;bottom:0;left:0;width:34%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.2),transparent);pointer-events:none;z-index:4;animation:brand-sheen .85s ease both}
+body.brands .brand-handoff{position:fixed;z-index:25;top:78px;left:50%;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 32px);margin:0;padding:11px 18px;border-radius:999px;background:rgba(10,21,80,.94);color:#fff;border:2px solid var(--c,#fff);box-shadow:0 12px 28px rgba(0,0,0,.28);font-size:16px;font-weight:700;line-height:1.2;letter-spacing:.01em;pointer-events:none;opacity:0}
+body.brands .brand-handoff i{width:10px;height:10px;border-radius:50%;background:var(--c,#fff);flex:0 0 auto}
+body.brands .brand-handoff.show{animation:brand-handoff 1.25s ease both}
+body.brands .brandstage .slide.brand.mark .blogo{animation:brand-logo-in .7s cubic-bezier(.22,.7,.2,1) both}
 .brand,.brandstage .slide.brand{min-height:0;height:auto}
 .brand .bmain,.brand .panel,.sol-hero-copy,.sol-hero .panel,.sol-inner,.sol-cta{opacity:1;transform:none}
 body.advertise .brandstage .slide.sol-hero,
 body.advertise .brandstage .slide.sol-section{height:auto;min-height:0;justify-content:flex-start;align-items:stretch;overflow:hidden}
 body.digital .personality,body.print .personality,body.outdoor .personality{max-height:40vh}
 }
+@keyframes brand-sheen{0%{opacity:0;transform:translateX(-40%)}30%{opacity:1}100%{opacity:0;transform:translateX(280%)}}
+@keyframes brand-handoff{0%{opacity:0;transform:translate(-50%,14px)}18%{opacity:1;transform:translate(-50%,0)}72%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-10px)}}
+@keyframes brand-logo-in{from{opacity:.4;transform:scale(.9)}to{opacity:1;transform:none}}
 body.digital .brand:before{background:linear-gradient(90deg,rgba(0,0,0,.28),transparent 58%);-webkit-mask-image:none;mask-image:none}
 body.digital .brand .panel{background:var(--panel);color:#fff}
 body.digital .brand .panel h2{color:#fff}
@@ -425,7 +434,7 @@ body.digital .personality{align-self:center;object-position:center center;max-he
 @media(max-width:900px){
 body.digital .personality,body.print .personality,body.outdoor .personality{max-height:40vh}
 }
-@media(prefers-reduced-motion:reduce){.brandstage .slide.on.dir-down,.brandstage .slide.on.dir-up,.scroll-arrow,.quotes-track,.slides{animation:none;transition:none}}
+@media(prefers-reduced-motion:reduce){.brandstage .slide.on.dir-down,.brandstage .slide.on.dir-up,.brandstage .slide.arrive,.brandstage .slide.arrive::after,.brand-handoff,.brandstage .slide.brand.mark .blogo,.scroll-arrow,.quotes-track,.slides{animation:none;transition:none}}
 .chat{position:fixed;right:22px;bottom:104px;z-index:12;width:min(380px,calc(100vw - 24px));height:min(560px,calc(100dvh - 140px));display:flex;flex-direction:column;background:#efeae2;color:#111b21;border-radius:12px;overflow:hidden;box-shadow:0 12px 40px rgba(11,20,26,.28);animation:rise .35s ease;font-family:Inter,sans-serif}
 .chat[hidden]{display:none}
 .chat-head{display:flex;align-items:center;gap:12px;padding:10px 12px;background:#E2564E;color:#fff}

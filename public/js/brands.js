@@ -113,14 +113,71 @@ if (deck && slides.length) {
       show(slide);
     });
   };
-  if (stacked()) revealAll();
+  let sectionMotion = false;
+  const armSectionMotion = () => {
+    if (sectionMotion || !stacked()) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!("IntersectionObserver" in window)) return;
+    sectionMotion = true;
+    if (document.body.classList.contains("brands")) {
+      const handoff = document.createElement("p");
+      handoff.className = "brand-handoff";
+      handoff.setAttribute("aria-live", "polite");
+      const dot = document.createElement("i");
+      dot.setAttribute("aria-hidden", "true");
+      const label = document.createElement("span");
+      handoff.append(dot, label);
+      document.body.appendChild(handoff);
+      let current = "";
+      let timer = 0;
+      const announce = slide => {
+        const name = slide.querySelector(".blogo")?.alt || "";
+        if (!name || name === current) return;
+        current = name;
+        const color = getComputedStyle(slide).getPropertyValue("--c").trim();
+        if (color) handoff.style.setProperty("--c", color);
+        label.textContent = name;
+        slide.classList.remove("mark");
+        void slide.offsetWidth;
+        slide.classList.add("mark");
+        handoff.classList.remove("show");
+        void handoff.offsetWidth;
+        handoff.classList.add("show");
+        clearTimeout(timer);
+        timer = setTimeout(() => handoff.classList.remove("show"), 1300);
+      };
+      const observer = new IntersectionObserver(entries => {
+        const hit = entries
+          .filter(entry => entry.isIntersecting && entry.target.classList.contains("brand"))
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (hit) announce(hit.target);
+      }, { threshold: [0.15, 0.35], rootMargin: "-18% 0px -42% 0px" });
+      slides.forEach(slide => observer.observe(slide));
+      return;
+    }
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("arrive");
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+    slides.forEach(slide => observer.observe(slide));
+  };
+  if (stacked()) {
+    revealAll();
+    armSectionMotion();
+  }
   else {
     const start = slides.findIndex(slide => slide.id === location.hash.replace("#", ""));
     show(slides[0]);
     if (start > 0) go(start, true);
   }
   window.matchMedia("(max-width:900px)").addEventListener("change", event => {
-    if (event.matches) revealAll();
+    if (event.matches) {
+      revealAll();
+      armSectionMotion();
+    }
   });
   window.addEventListener("scroll", () => {
     if (stacked() || lock) return;
