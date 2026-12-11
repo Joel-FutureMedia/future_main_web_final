@@ -144,7 +144,7 @@ if (deck && slides.length) {
         void handoff.offsetWidth;
         handoff.classList.add("show");
         clearTimeout(timer);
-        timer = setTimeout(() => handoff.classList.remove("show"), 1300);
+        timer = setTimeout(() => handoff.classList.remove("show"), 2700);
       };
       const observer = new IntersectionObserver(entries => {
         const hit = entries
@@ -153,16 +153,7 @@ if (deck && slides.length) {
         if (hit) announce(hit.target);
       }, { threshold: [0.15, 0.35], rootMargin: "-18% 0px -42% 0px" });
       slides.forEach(slide => observer.observe(slide));
-      return;
     }
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("arrive");
-        observer.unobserve(entry.target);
-      });
-    }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
-    slides.forEach(slide => observer.observe(slide));
   };
   if (stacked()) {
     revealAll();

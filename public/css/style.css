@@ -409,10 +409,9 @@ body.print .outdoor-enquire{display:flex;justify-content:flex-start;margin-top:3
 .brandstage .slide,
 .brandstage .slide.on,
 .brandstage .slide.out{position:relative;inset:auto;width:auto;height:auto;min-height:0;opacity:1;visibility:visible;pointer-events:auto;animation:none}
-body.advertise .brandstage .slide.on.arrive::after{content:"";position:absolute;top:0;bottom:0;left:0;width:34%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.2),transparent);pointer-events:none;z-index:4;animation:brand-sheen .85s ease both}
-body.brands .brand-handoff{position:fixed;z-index:25;top:78px;left:50%;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 32px);margin:0;padding:11px 18px;border-radius:999px;background:rgba(10,21,80,.94);color:#fff;border:2px solid var(--c,#fff);box-shadow:0 12px 28px rgba(0,0,0,.28);font-size:16px;font-weight:700;line-height:1.2;letter-spacing:.01em;pointer-events:none;opacity:0}
-body.brands .brand-handoff i{width:10px;height:10px;border-radius:50%;background:var(--c,#fff);flex:0 0 auto}
-body.brands .brand-handoff.show{animation:brand-handoff 1.25s ease both}
+body.brands .brand-handoff{position:fixed;z-index:25;top:74px;left:50%;display:flex;align-items:center;gap:12px;max-width:calc(100vw - 28px);margin:0;padding:16px 26px;border-radius:999px;background:#0a1550;color:#fff;border:3px solid var(--c,#fff);box-shadow:0 16px 36px rgba(0,0,0,.5),0 0 0 6px rgba(10,21,80,.4);font-size:22px;font-weight:800;line-height:1.15;letter-spacing:.01em;pointer-events:none;opacity:0}
+body.brands .brand-handoff i{width:16px;height:16px;border-radius:50%;background:var(--c,#fff);flex:0 0 auto;box-shadow:0 0 0 4px color-mix(in srgb,var(--c,#fff) 35%,transparent)}
+body.brands .brand-handoff.show{animation:brand-handoff 2.6s ease both}
 body.brands .brandstage .slide.brand.mark .blogo{animation:brand-logo-in .7s cubic-bezier(.22,.7,.2,1) both}
 .brand,.brandstage .slide.brand{min-height:0;height:auto}
 .brand .bmain,.brand .panel,.sol-hero-copy,.sol-hero .panel,.sol-inner,.sol-cta{opacity:1;transform:none}
@@ -420,8 +419,7 @@ body.advertise .brandstage .slide.sol-hero,
 body.advertise .brandstage .slide.sol-section{height:auto;min-height:0;justify-content:flex-start;align-items:stretch;overflow:hidden}
 body.digital .personality,body.print .personality,body.outdoor .personality{max-height:40vh}
 }
-@keyframes brand-sheen{0%{opacity:0;transform:translateX(-40%)}30%{opacity:1}100%{opacity:0;transform:translateX(280%)}}
-@keyframes brand-handoff{0%{opacity:0;transform:translate(-50%,14px)}18%{opacity:1;transform:translate(-50%,0)}72%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-10px)}}
+@keyframes brand-handoff{0%{opacity:0;transform:translate(-50%,18px) scale(.96)}10%{opacity:1;transform:translate(-50%,0) scale(1)}82%{opacity:1;transform:translate(-50%,0) scale(1)}100%{opacity:0;transform:translate(-50%,-8px) scale(1)}}
 @keyframes brand-logo-in{from{opacity:.4;transform:scale(.9)}to{opacity:1;transform:none}}
 body.digital .brand:before{background:linear-gradient(90deg,rgba(0,0,0,.28),transparent 58%);-webkit-mask-image:none;mask-image:none}
 body.digital .brand .panel{background:var(--panel);color:#fff}
