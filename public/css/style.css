@@ -409,8 +409,8 @@ body.print .outdoor-enquire{display:flex;justify-content:flex-start;margin-top:3
 .brandstage .slide,
 .brandstage .slide.on,
 .brandstage .slide.out{position:relative;inset:auto;width:auto;height:auto;min-height:0;opacity:1;visibility:visible;pointer-events:auto;animation:none}
-body.brands .brand-handoff{position:fixed;z-index:25;top:74px;left:50%;display:flex;align-items:center;gap:12px;max-width:calc(100vw - 28px);margin:0;padding:16px 26px;border-radius:999px;background:#0a1550;color:#fff;border:3px solid var(--c,#fff);box-shadow:0 16px 36px rgba(0,0,0,.5),0 0 0 6px rgba(10,21,80,.4);font-size:22px;font-weight:800;line-height:1.15;letter-spacing:.01em;pointer-events:none;opacity:0}
-body.brands .brand-handoff i{width:16px;height:16px;border-radius:50%;background:var(--c,#fff);flex:0 0 auto;box-shadow:0 0 0 4px color-mix(in srgb,var(--c,#fff) 35%,transparent)}
+body.brands .brand-handoff{position:fixed;z-index:25;top:78px;left:50%;display:flex;align-items:center;gap:7px;max-width:calc(100vw - 32px);margin:0;padding:7px 12px;border-radius:999px;background:#0a1550;color:#fff;border:2px solid var(--c,#fff);box-shadow:0 8px 18px rgba(0,0,0,.35);font-size:13px;font-weight:700;line-height:1.2;letter-spacing:.01em;pointer-events:none;opacity:0}
+body.brands .brand-handoff i{width:8px;height:8px;border-radius:50%;background:var(--c,#fff);flex:0 0 auto}
 body.brands .brand-handoff.show{animation:brand-handoff 2.6s ease both}
 body.brands .brandstage .slide.brand.mark .blogo{animation:brand-logo-in .7s cubic-bezier(.22,.7,.2,1) both}
 .brand,.brandstage .slide.brand{min-height:0;height:auto}
