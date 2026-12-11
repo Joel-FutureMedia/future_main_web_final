@@ -169,8 +169,11 @@ header nav .menu a:hover,header nav .menu a.on{color:#fff;background:rgba(255,25
 .quotes .quote-brand{padding-right:0}
 .quotes p{padding-left:0;border-left:0;border-top:1px solid rgba(255,255,255,.28);padding-top:22px;text-align:left}
 .quotes .quote-brand b{max-width:20ch}
-footer{grid-template-columns:1fr;padding:120px 22px 48px;row-gap:22px}
-footer .ct{justify-self:start;text-align:left}
+footer,body.home footer{grid-template-columns:1fr 1fr;align-items:start;column-gap:18px;row-gap:8px;padding:56px 20px 108px}
+footer .lg{grid-column:1 / -1;justify-self:start;width:84px;height:84px;margin-bottom:8px}
+footer ul{font-size:15px;line-height:2.05}
+footer .ct{grid-column:1 / -1;justify-self:stretch;text-align:left;font-size:15px;line-height:1.7;margin-top:10px;padding-top:16px;border-top:1px solid rgba(255,255,255,.18)}
+footer .ct .cta-pill-footer{display:flex;width:100%;justify-content:center;margin-top:16px;padding:14px 18px;white-space:normal}
 }
 @keyframes page-in{from{opacity:0}to{opacity:1}}
 body{animation:page-in .45s ease both}
@@ -398,7 +401,19 @@ body.print .outdoor-enquire{display:flex;justify-content:flex-start;margin-top:3
 @media(max-width:900px){body.print .print-grid{grid-template-columns:1fr}}
 @media(max-width:900px){.brand{padding:110px 6vw 40px}.brandstage .slide.brand{display:flex;flex-direction:column;align-items:stretch;padding:110px 6vw 40px}.brandstage .bwrap{display:flex;flex-direction:column;gap:28px}.bwrap{display:flex;flex-direction:column;gap:28px}.brand .panel{width:100%;justify-self:stretch}.brandstage .bmain,.brandstage .brand .panel{grid-column:auto}.personality{position:relative;left:auto;bottom:auto;transform:none;width:min(100%,560px);height:auto;max-height:64vh;margin:0 auto 12px;order:-1;grid-column:auto}.rail{display:none}.blogo{height:84px}.bstats{grid-template-columns:1fr;justify-items:center;gap:22px}.nam-map{width:150px;height:146px}.gender svg,.lsm{width:112px;height:112px}.stat{min-height:0}.bintro h1{font-size:clamp(42px,12vw,64px)}}
 @media(max-width:900px){.confhero{height:auto;min-height:100vh;min-height:100dvh}.confhero .hero-copy{max-width:none;width:100%}.confhero .panel{width:100%;margin-left:0}.confhero .panel .rows.list{--list-h:250px}.confhero .panel .rows.list a{font-size:16px}}
-@media(max-width:900px){.bintro,.brandstage .slide.bintro{grid-template-columns:1fr;padding:110px 6vw 0;align-items:stretch;min-height:100vh;min-height:100dvh}.introcopy{margin-top:0;max-width:none;align-self:start;padding-bottom:24px}.intro-person-wrap,.intro-person{justify-self:center;width:min(100%,640px);max-height:58vh}.intro-person-wrap{order:-1;margin:0 auto}.scroll-cue{bottom:28px;max-width:240px}.scroll-cue span:last-child{max-width:22ch}}
+@media(max-width:900px){.bintro,.brandstage .slide.bintro{grid-template-columns:1fr;padding:110px 6vw 28px;align-items:stretch;min-height:0;height:auto}.introcopy{margin-top:0;max-width:none;align-self:start;padding-bottom:8px}.intro-person-wrap,.intro-person{justify-self:center;width:min(100%,640px);max-height:42vh}.intro-person-wrap{order:-1;margin:0 auto 8px}.scroll-cue{position:relative;left:auto;bottom:auto;transform:none;margin:18px auto 4px;max-width:min(260px,86vw);z-index:2}.scroll-cue span:last-child{max-width:28ch}}
+@media(max-width:900px){
+.branddeck{height:auto}
+.brandstage{position:relative;top:auto;height:auto;overflow:visible}
+.brandstage .slide,
+.brandstage .slide.on,
+.brandstage .slide.out{position:relative;inset:auto;width:auto;height:auto;min-height:0;opacity:1;visibility:visible;pointer-events:auto;animation:none}
+.brand,.brandstage .slide.brand{min-height:0;height:auto}
+.brand .bmain,.brand .panel,.sol-hero-copy,.sol-hero .panel,.sol-inner,.sol-cta{opacity:1;transform:none}
+body.advertise .brandstage .slide.sol-hero,
+body.advertise .brandstage .slide.sol-section{height:auto;min-height:0;justify-content:flex-start;align-items:stretch;overflow:hidden}
+body.digital .personality,body.print .personality,body.outdoor .personality{max-height:40vh}
+}
 body.digital .brand:before{background:linear-gradient(90deg,rgba(0,0,0,.28),transparent 58%);-webkit-mask-image:none;mask-image:none}
 body.digital .brand .panel{background:var(--panel);color:#fff}
 body.digital .brand .panel h2{color:#fff}
@@ -407,6 +422,9 @@ body.digital .brand .rows{scrollbar-color:#fff transparent}
 body.digital .brand .rows::-webkit-scrollbar-thumb{background:#fff}
 body.digital .brand .thumb{background:transparent;border-radius:8px}
 body.digital .personality{align-self:center;object-position:center center;max-height:calc(100dvh - 120px)}
+@media(max-width:900px){
+body.digital .personality,body.print .personality,body.outdoor .personality{max-height:40vh}
+}
 @media(prefers-reduced-motion:reduce){.brandstage .slide.on.dir-down,.brandstage .slide.on.dir-up,.scroll-arrow,.quotes-track,.slides{animation:none;transition:none}}
 .chat{position:fixed;right:22px;bottom:104px;z-index:12;width:min(380px,calc(100vw - 24px));height:min(560px,calc(100dvh - 140px));display:flex;flex-direction:column;background:#efeae2;color:#111b21;border-radius:12px;overflow:hidden;box-shadow:0 12px 40px rgba(11,20,26,.28);animation:rise .35s ease;font-family:Inter,sans-serif}
 .chat[hidden]{display:none}
@@ -1015,7 +1033,7 @@ header nav > a,header nav .drop > a{white-space:normal}
 .chat{right:12px;bottom:80px;width:min(380px,calc(100vw - 24px))}
 body.outdoor .outdoor-features,body.print .print-ways,body.digital .digital-print{padding:56px 16px 72px}
 .cta-pill{width:100%;padding:16px 22px}
-footer .ct .cta-pill-footer{width:auto}
+footer .ct .cta-pill-footer{width:100%}
 }
 @media(max-width:430px){
 header{padding:8px 8px}
@@ -1035,8 +1053,8 @@ header nav.open{top:58px;left:8px;width:calc(100vw - 16px)}
 .quotes,.quotes.quotes-slider{padding:36px 12px 48px}
 .quotes article,.quotes.quotes-slider article{padding:22px 16px}
 .quotes p,.quotes.quotes-slider p{font-size:18px}
-footer{padding:88px 16px 36px}
-footer .lg{width:84px;height:84px}
+footer,body.home footer{padding:48px 16px 104px}
+footer .lg{width:72px;height:72px}
 .sub{padding:110px 16px 40px}
 .stats{gap:24px}
 .stats .c{width:112px;height:112px;font-size:24px}

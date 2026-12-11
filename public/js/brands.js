@@ -105,17 +105,32 @@ function go(next, fromScroll) {
 }
 
 if (deck && slides.length) {
-  const start = slides.findIndex(slide => slide.id === location.hash.replace("#", ""));
-  show(slides[0]);
-  if (start > 0) go(start, true);
+  const stacked = () => window.matchMedia("(max-width:900px)").matches;
+  const revealAll = () => {
+    slides.forEach(slide => {
+      slide.classList.add("on", "in");
+      slide.classList.remove("out", "dir-down", "dir-up");
+      show(slide);
+    });
+  };
+  if (stacked()) revealAll();
+  else {
+    const start = slides.findIndex(slide => slide.id === location.hash.replace("#", ""));
+    show(slides[0]);
+    if (start > 0) go(start, true);
+  }
+  window.matchMedia("(max-width:900px)").addEventListener("change", event => {
+    if (event.matches) revealAll();
+  });
   window.addEventListener("scroll", () => {
-    if (lock) return;
+    if (stacked() || lock) return;
     const span = deck.offsetHeight - window.innerHeight;
     if (span <= 0) return;
     const p = Math.min(1, Math.max(0, (window.scrollY - deck.offsetTop) / span));
     go(Math.round(p * (slides.length - 1)), true);
   }, { passive: true });
   window.addEventListener("wheel", event => {
+    if (stacked()) return;
     if (document.body.classList.contains("watch-open")) {
       if (!event.target.closest(".watch-dialog")) event.preventDefault();
       return;
@@ -133,7 +148,7 @@ if (deck && slides.length) {
   let touchY = 0;
   window.addEventListener("touchstart", event => { touchY = event.touches[0].clientY; }, { passive: true });
   window.addEventListener("touchend", event => {
-    if (document.body.classList.contains("watch-open")) return;
+    if (stacked() || document.body.classList.contains("watch-open")) return;
     const box = deck.getBoundingClientRect();
     if (box.top > 2 || box.bottom < window.innerHeight - 2) return;
     const delta = touchY - event.changedTouches[0].clientY;
@@ -145,6 +160,7 @@ if (deck && slides.length) {
   const jumpLinks = [...links, ...document.querySelectorAll(".scroll-cue")];
   jumpLinks.forEach(link => {
     link.addEventListener("click", event => {
+      if (stacked()) return;
       const href = link.getAttribute("href") || "";
       const id = href.startsWith("#") ? href.slice(1) : "";
       const next = id ? slides.findIndex(slide => slide.id === id) : 1;
