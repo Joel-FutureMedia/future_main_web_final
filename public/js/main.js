@@ -17,10 +17,22 @@ const link=(href,label,mark)=>{
 document.querySelector("#hdr").innerHTML=`<header><a class="logo" href="/index.html"><img src="/assets/logo.png" alt="Future Media"></a>
 <div class="nav-bar"><nav id="nav">${NAV.map(item=>item.menu?`<div class="drop">${link(item.href,item.label,true)}<div class="menu">${item.menu.map(([h,t])=>link(h,t,item.label==="Brands"||item.label==="Advertise")).join("")}</div></div>`:link(item.href,item.label,true)).join("")}</nav>
 <div class="head-actions"><a class="pill" href="/contact.html">Contact Us</a><a class="search" href="/search.html" aria-label="Search"><img src="/assets/search.svg" alt=""></a></div></div>
-<button class="burger" aria-label="Menu" onclick="nav.classList.toggle('open')">☰</button></header>`;
+<button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav">☰</button></header>`;
+const nav=document.querySelector("#nav");
+const burger=document.querySelector(".burger");
+burger.addEventListener("click",()=>{
+  const open=nav.classList.toggle("open");
+  burger.setAttribute("aria-expanded",open?"true":"false");
+});
 document.querySelectorAll(".drop").forEach(drop=>{
   drop.querySelector(":scope > a").addEventListener("click",e=>{
     if(window.matchMedia("(max-width:900px)").matches){e.preventDefault();drop.classList.toggle("open")}
+  });
+});
+nav.querySelectorAll(".menu a, nav > a").forEach(link=>{
+  link.addEventListener("click",()=>{
+    nav.classList.remove("open");
+    burger.setAttribute("aria-expanded","false");
   });
 });
 document.querySelector("#ftr").innerHTML=`<footer>

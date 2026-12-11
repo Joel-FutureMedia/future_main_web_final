@@ -81,7 +81,7 @@ img{max-width:100%}
 .who{font-size:13px;color:var(--muted)}
 .ghost,.btn-ghost{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;font-weight:600}
 .menu-btn{display:none;border:0;background:none;font-size:24px;cursor:pointer}
-.view{padding:8px 28px 48px}
+.view{position:relative;padding:8px 28px 48px}
 
 .hint{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:10px}
 .pipes{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:4px 0 18px}
@@ -148,8 +148,8 @@ tr:hover td{background:#fbf8f4}
 .current-file{display:grid;gap:8px;margin-bottom:8px;padding:12px;border:1px dashed var(--line);border-radius:14px;background:#fbf8f4}
 .current-file span{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
 button:disabled{opacity:.7;cursor:progress}
-.modal-card.is-busy{pointer-events:none;opacity:.92}
-.modal-card.is-busy::after{content:"Working…";position:sticky;bottom:0;display:block;margin-top:10px;padding:10px 12px;border-radius:12px;background:#0c1628;color:#fff;font-size:13px;font-weight:700;text-align:center}
+.modal-card.is-busy{pointer-events:none}
+.view.is-loading::before{content:"";position:absolute;left:22px;right:22px;top:0;height:3px;border-radius:99px;background:#e3564e;z-index:2}
 .view-loading{display:grid;place-items:center;min-height:220px;color:var(--muted);font-weight:650}
 
 .activity{display:grid;gap:10px}
@@ -162,9 +162,17 @@ button:disabled{opacity:.7;cursor:progress}
 
 @media(max-width:980px){
   .shell{grid-template-columns:1fr}
-  .drawer{position:fixed;inset:0 auto 0 0;transform:translateX(-110%);z-index:15;width:280px;transition:transform .25s}
+  .drawer{position:fixed;inset:0 auto 0 0;transform:translateX(-110%);z-index:15;width:min(280px,88vw);transition:transform .25s}
   .drawer.open{transform:none}
   .menu-btn{display:block}
   .kpis,.grid-2,.split,.form-grid,.perm-grid{grid-template-columns:1fr}
   .view,.topbar{padding-left:16px;padding-right:16px}
+  .view{overflow-x:auto}
+  table{min-width:640px}
+  .login{padding:16px}
+  .login-card{padding:28px 18px}
+  .login-card h1{font-size:28px}
+  .modal{padding:12px}
+  .modal-card,.modal-card.wide{width:min(1100px,100%);padding:18px 14px}
+  .activity article{grid-template-columns:1fr}
 }

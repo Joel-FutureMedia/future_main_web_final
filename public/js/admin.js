@@ -128,10 +128,6 @@
     };
   }
 
-  function wait(ms) {
-    return new Promise(resolve => setTimeout(resolve, ms));
-  }
-
   async function saveForm(ev, pending, success, work) {
     ev.preventDefault();
     if (state.saving) return;
@@ -145,8 +141,6 @@
     try {
       const refresh = await work(ev);
       toast(success, "ok", note);
-      if (button) button.textContent = "Done";
-      await wait(280);
       closeModal();
       if (typeof refresh === "function") {
         try { await refresh(); } catch (error) {
@@ -202,7 +196,7 @@
     try {
       return await FM.request(path, Object.assign({ token: state.token, timeoutMs: options.form ? 90000 : 20000 }, options));
     } catch (error) {
-      if (error.status === 401 || (error.status === 403 && error.message === "Request failed")) {
+      if (error.status === 401) {
         if (!location.hash.includes("login")) signOut(true);
       }
       throw error;
@@ -234,7 +228,22 @@
     $("#shell").hidden = false;
     $("#who").textContent = data.fullName + " · " + personLabel(data);
     renderNav();
-    route();
+    const currentId = (location.hash || "#/overview").replace(/^#\/?/, "").split("?")[0].split("/")[0] || "overview";
+    if (!pageAllowed(currentId, data)) {
+      if (location.hash !== "#/overview") {
+        location.hash = "#/overview";
+        return;
+      }
+    }
+    scheduleRoute();
+  }
+
+  function pageAllowed(id, data) {
+    if (!id || id === "overview") return true;
+    const group = NAV.find(entry => entry.items.some(item => item.id === id));
+    const item = group && group.items.find(entry => entry.id === id);
+    if (!group || !item) return true;
+    return allowed(item, group, data.role, new Set(data.permissions || []));
   }
 
   function allowed(item, group, role, perms) {
@@ -1694,21 +1703,44 @@
     users: pageUsers
   };
 
+  let routeSerial = 0;
+  let routeQueued = false;
+
+  function scheduleRoute() {
+    if (routeQueued) return;
+    routeQueued = true;
+    requestAnimationFrame(() => {
+      routeQueued = false;
+      route();
+    });
+  }
+
   async function route() {
     if (!state.token) return;
+    const ticket = ++routeSerial;
     const raw = (location.hash || "#/overview").replace(/^#\/?/, "");
     const path = raw.split("?")[0];
     const [id, extra] = path.split("/");
+    if (!pageAllowed(id || "overview", state.user || user() || {})) {
+      setActive("overview");
+      view.innerHTML = `<div class="card"><p>You do not have access to this.</p></div>`;
+      return;
+    }
     setActive(id || "overview");
-    view.innerHTML = `<div class="view-loading">Loading…</div>`;
+    view.classList.add("is-loading");
+    if (!view.textContent.trim()) view.innerHTML = `<div class="view-loading">Loading…</div>`;
     try {
+      if (ticket !== routeSerial) return;
       if (id === "templates" && extra) return await pageTemplateEditor(extra);
       if (id === "campaigns" && extra) return await pageCampaignEditor(extra);
       const page = pages[id] || pageOverview;
       await page();
     } catch (error) {
+      if (ticket !== routeSerial) return;
       view.innerHTML = `<div class="card"><p>${escape(error.message)}</p></div>`;
       toast(error.message, true);
+    } finally {
+      if (ticket === routeSerial) view.classList.remove("is-loading");
     }
   }
 
@@ -1719,7 +1751,7 @@
     const release = hold(button, "Signing in…");
     try {
       const body = Object.fromEntries(new FormData(ev.target).entries());
-      const res = await FM.request("/api/auth/login", { method: "POST", body });
+      const res = await FM.request("/api/auth/login", { method: "POST", body, anonymous: true });
       toast("Welcome back, " + (res.data.fullName || "admin"), "ok");
       signIn(res.data);
     } catch (error) {
@@ -1731,7 +1763,7 @@
 
   $("#logout").onclick = () => signOut();
   $("#menuBtn").onclick = e => { e.stopPropagation(); $("#drawer").classList.toggle("open"); };
-  window.addEventListener("hashchange", route);
+  window.addEventListener("hashchange", scheduleRoute);
   document.addEventListener("click", e => {
     if (e.target.closest("#drawer") || e.target.closest("#menuBtn")) return;
     $("#drawer").classList.remove("open");
@@ -1747,6 +1779,6 @@
     $("#shell").hidden = false;
     $("#who").textContent = (state.user?.fullName || "") + " · " + personLabel(state.user);
     renderNav();
-    route();
+    scheduleRoute();
   }
 })();

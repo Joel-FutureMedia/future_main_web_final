@@ -5,7 +5,7 @@ window.FM = (function () {
 
   async function request(path, options = {}) {
     const headers = Object.assign({}, options.headers || {});
-    const token = options.token || localStorage.getItem("fm_admin_token");
+    const token = options.anonymous ? null : (options.token || localStorage.getItem("fm_admin_token"));
     if (token) headers.Authorization = "Bearer " + token;
     if (!options.form && options.body && typeof options.body !== "string") {
       headers["Content-Type"] = "application/json";

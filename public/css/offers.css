@@ -66,4 +66,14 @@ body.offers-page header::before{content:"";position:absolute;left:0;right:0;top:
 .offers-hero{padding:118px 5vw 20px}
 .offers-page-main{padding:8px 5vw 72px}
 .offers-card{min-height:0}
+.offers-grid{grid-template-columns:1fr}
+.offer-form input{font-size:16px}
+.offer-form-line{flex-direction:column;gap:4px}
+.offer-dialog-media{height:180px;flex-basis:180px}
+}
+@media(max-width:430px){
+.offers-hero h1{font-size:clamp(32px,10vw,40px)}
+.offers-brand{width:100%;justify-content:flex-start}
+.offers-filters{gap:8px}
+.offers-filter{padding:10px 14px}
 }
