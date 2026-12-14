@@ -374,8 +374,12 @@ body.news-page .news-section-intro{margin-bottom:28px;text-align:left}
 }
 body.conf .upc .cards,body.outdoor .upc .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:48px}
 body.conf .upc .card,body.outdoor .upc .card{height:377px;border-radius:39px}
-body.outdoor .outdoor-features{background:#0a1550;padding:88px 4vw 110px}
+body.outdoor .outdoor-features{background:linear-gradient(180deg,#4a1018 0%,#7a1824 58%,#bd1e2c 100%);padding:88px 4vw 110px}
+body.outdoor .outdoor-features .card:before{background:linear-gradient(180deg,transparent 35%,rgba(61,10,16,.92))}
 body.outdoor .outdoor-features h2{margin-bottom:36px}
+body.outdoor .outdoor-features .tag{background:#bd1e2c}
+body.outdoor .outdoor-enquire .cta-pill{background:#bd1e2c;border-color:#bd1e2c;box-shadow:0 16px 36px rgba(189,30,44,.35)}
+body.outdoor .outdoor-enquire .cta-pill:hover{background:#fff;color:#bd1e2c;border-color:#fff}
 body.outdoor .outdoor-features .card{background-size:cover;background-position:center}
 body.outdoor .outdoor-enquire{display:flex;justify-content:flex-start;margin-top:36px}
 body.digital .digital-print{background:#0a1550;padding:88px 4vw 110px;max-width:none}
@@ -384,10 +388,17 @@ body.digital .digital-print-tag{font-size:clamp(18px,1.6vw,22px);font-weight:700
 body.digital .digital-print > p{font-size:clamp(16px,1.3vw,19px);line-height:1.6;max-width:62ch;margin:0 0 12px;color:rgba(255,255,255,.92)}
 body.digital .digital-print .outdoor-enquire{display:flex;margin-top:28px}
 body.print .bintro{grid-template-columns:minmax(0,1fr)}
-body.print .bintro .bgimg,body.outdoor .bintro .bgimg{opacity:1}
+body.print .bintro .bgimg{opacity:1}
+body.outdoor .bintro .bgimg{opacity:.4}
 body.print .bintro::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(10,21,80,.78) 0%,rgba(10,21,80,.46) 42%,rgba(10,21,80,.16) 100%)}
+body.outdoor{background:#3a0c14}
+body.outdoor .bintro,body.outdoor .brandstage{background:#3a0c14}
 body.outdoor .bintro{align-items:center}
-body.outdoor .bintro::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(105deg,rgba(10,21,80,.9) 0%,rgba(10,21,80,.74) 34%,rgba(10,21,80,.62) 68%,rgba(10,21,80,.7) 100%)}
+body.outdoor .bintro::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(105deg,rgba(42,8,16,.94) 0%,rgba(74,16,24,.9) 40%,rgba(61,10,16,.86) 100%)}
+body.outdoor footer::before{background:linear-gradient(90deg,#2a0810 0%,#5c121c 48%,#bd1e2c 100%)}
+body.outdoor .promo-logo{margin:0 0 18px;line-height:0}
+body.outdoor .promo-logo img{display:block;width:min(100%,340px);height:auto}
+body.outdoor .introcopy p{max-width:52ch}
 body.outdoor .intro-person-wrap{align-self:center;width:min(100%,760px);margin:0 0 2vh}
 body.outdoor .intro-person{object-position:center center;max-height:min(50vh,420px);filter:drop-shadow(0 18px 28px rgba(4,10,28,.55));-webkit-mask-image:radial-gradient(ellipse at center,#000 64%,rgba(0,0,0,.55) 82%,transparent 100%);mask-image:radial-gradient(ellipse at center,#000 64%,rgba(0,0,0,.55) 82%,transparent 100%)}
 body.print .intro-person{object-fit:contain;object-position:center bottom}
@@ -410,6 +421,7 @@ body.print .outdoor-enquire{display:flex;justify-content:flex-start;margin-top:3
 .brandstage .slide.on,
 .brandstage .slide.out{position:relative;inset:auto;width:auto;height:auto;min-height:0;opacity:1;visibility:visible;pointer-events:auto;animation:none}
 body.brands .brand-handoff{position:fixed;z-index:25;top:78px;left:50%;display:flex;align-items:center;gap:7px;max-width:calc(100vw - 32px);margin:0;padding:7px 12px;border-radius:999px;background:#0a1550;color:#fff;border:2px solid var(--c,#fff);box-shadow:0 8px 18px rgba(0,0,0,.35);font-size:13px;font-weight:700;line-height:1.2;letter-spacing:.01em;pointer-events:none;opacity:0}
+body.outdoor .brand-handoff{background:#3a0c14}
 body.brands .brand-handoff i{width:8px;height:8px;border-radius:50%;background:var(--c,#fff);flex:0 0 auto}
 body.brands .brand-handoff.show{animation:brand-handoff 2.6s ease both}
 body.brands .brandstage .slide.brand.mark .blogo{animation:brand-logo-in .7s cubic-bezier(.22,.7,.2,1) both}

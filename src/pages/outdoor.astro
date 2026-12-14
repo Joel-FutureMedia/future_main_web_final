@@ -2,10 +2,14 @@
 import Layout from '../layouts/Layout.astro';
 import { offerRow } from '../lib/latest-offers.mjs';
 const logo = "/assets/Logos/fm_web_scroll_promo.png";
+const logoMark = "/assets/promobasketlogo.png";
 const person = "/assets/newpicupdates/FM_Brands_Promobasket_Intro_Hero.png";
 const sectionPhoto = "/assets/newpicupdates/FM_Brands_Promobasket_Hero.png";
 const landingBg = "/assets/Digital/11_PromoBasket/FM_Brands_Promobasket_Background.png";
-const copy = "Your number one choice for Branded Clothing and Promotional Gifting, with a footprint across the African continent.";
+const copy = [
+  "We're not just about good-looking gear (though we've got plenty of that). At Promobasket, we help brands stand out with corporate clothing, branded workwear, headwear, and promotional gifts that actually get noticed.",
+  "Need jackets that mean business? Tees that talk teamwork? Or giveaways that don't go straight to the junk drawer? We've got you. From eco-friendly gifts to custom merch and tech goodies, we make brand visibility easy and fun. Fast turnaround, fresh designs, and no-nonsense service? Always."
+];
 const offers = [
   offerRow("fresh-fm", "Fresh Fridays Outside", logo),
   offerRow("fresh-fm", "Fresh Fridays", logo),
@@ -44,9 +48,8 @@ const features = [
   <div class="bgimg" style={`background-image:url(${landingBg})`}></div>
   <div class="introcopy">
     <p class="eyebrow seo-only">Outdoor &amp; Promotions</p>
-    <h1>Promobasket</h1>
-    <p class="page-tag">Where good brands go to look great.</p>
-    <p>{copy}</p>
+    <h1 class="promo-logo"><img src={logoMark} alt="Promobasket" decoding="async"></h1>
+    {copy.map(paragraph => <p>{paragraph}</p>)}
   </div>
   <div class="intro-person-wrap">
     <img class="intro-person" src={person} alt="" decoding="async" fetchpriority="high">
@@ -62,7 +65,7 @@ const features = [
   <div class="bwrap">
     <div class="bmain">
       <img class="blogo" decoding="async" src={logo} alt="PromoBasket">
-      <p>{copy}</p>
+      {copy.map(paragraph => <p>{paragraph}</p>)}
     </div>
     <div class="panel" data-offers={JSON.stringify(offers)}><div class="top"><h2>Latest Offers</h2></div><div class="rows"></div></div>
   </div>
