@@ -35,6 +35,15 @@ img{max-width:100%}
 .login-card button{width:100%}
 .btn,.btn-primary{width:auto}
 .login-error{background:#fdecea;color:#9b2c2c;border-radius:10px;padding:8px 10px;font-size:13px;margin:0 0 12px}
+.login-secondary{width:100%;margin-top:10px}
+.install-banner{position:fixed;left:16px;right:16px;bottom:16px;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 18px;border-radius:18px;background:#0a1550;color:#fff;box-shadow:0 18px 40px rgba(10,21,80,.35)}
+.install-copy{display:grid;gap:4px}
+.install-copy strong{font-size:15px}
+.install-copy span{font-size:13px;opacity:.86}
+.install-actions{display:flex;gap:8px;flex-wrap:wrap}
+.install-banner .btn{width:auto;padding:10px 16px}
+.install-banner .ghost{color:#fff;border-color:rgba(255,255,255,.35)}
+@media(max-width:700px){.install-banner{flex-direction:column;align-items:stretch}}
 
 .shell{min-height:100dvh;display:grid;grid-template-columns:280px 1fr}
 .drawer{background:linear-gradient(180deg,#0b1748 0%,#08102e 100%);color:#fff;padding:16px 12px 22px;display:flex;flex-direction:column;align-items:stretch;gap:0;position:sticky;top:0;height:100dvh;overflow:auto;border-right:1px solid rgba(255,255,255,.08);scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.28) transparent}

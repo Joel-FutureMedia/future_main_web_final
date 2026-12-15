@@ -6,6 +6,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Admin | Future Media</title>
+<meta name="theme-color" content="#0a1550">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="FM Admin">
+<link rel="icon" href="/assets/icon.png" type="image/png">
+<link rel="shortcut icon" href="/assets/icon.png" type="image/png">
+<link rel="manifest" href="/admin-manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -13,19 +21,54 @@
 </head>
 <body>
 <section id="login" class="login">
-  <div class="login-card">
+  <div class="login-card" id="loginCard">
     <img src="/assets/logo.png" alt="Future Media">
     <p class="login-kicker">Admin console</p>
-    <h1>Sign in</h1>
-    <p class="login-copy">Use your Future Media staff account to manage content, leads and campaigns.</p>
-    <form id="loginForm">
-      <label>Email<input name="email" type="email" autocomplete="username" required></label>
-      <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
-      <p class="login-error" id="loginError" hidden></p>
-      <button type="submit">Continue</button>
-    </form>
+    <div id="loginStep">
+      <h1>Sign in</h1>
+      <p class="login-copy">Use your Future Media staff account to manage content, leads and campaigns.</p>
+      <form id="loginForm">
+        <label>Email<input name="email" type="email" autocomplete="username" required></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+        <p class="login-error" id="loginError" hidden></p>
+        <button type="submit">Continue</button>
+      </form>
+    </div>
+    <div id="pinStep" hidden>
+      <h1>Enter PIN</h1>
+      <p class="login-copy">We sent a 6-digit PIN to <strong id="pinEmail"></strong>. Enter it below to finish signing in.</p>
+      <form id="pinForm">
+        <label>6-digit PIN<input name="pin" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required></label>
+        <p class="login-error" id="pinError" hidden></p>
+        <button type="submit">Verify PIN</button>
+        <button type="button" class="ghost login-secondary" id="resendPin">Resend PIN</button>
+        <button type="button" class="ghost login-secondary" id="backToLogin">Back</button>
+      </form>
+    </div>
+    <div id="resetStep" hidden>
+      <h1>Change password</h1>
+      <p class="login-copy">Choose a new password for your Future Media admin account, then sign in.</p>
+      <form id="resetForm">
+        <label>New password<input name="password" type="password" autocomplete="new-password" minlength="6" required></label>
+        <label>Confirm password<input name="confirmPassword" type="password" autocomplete="new-password" minlength="6" required></label>
+        <p class="login-error" id="resetError" hidden></p>
+        <button type="submit">Save password</button>
+        <button type="button" class="ghost login-secondary" id="resetToLogin">Back to sign in</button>
+      </form>
+    </div>
   </div>
 </section>
+
+<div id="installBanner" class="install-banner" hidden>
+  <div class="install-copy">
+    <strong>Install Future Media Admin</strong>
+    <span>Add the admin console to your desktop like an app.</span>
+  </div>
+  <div class="install-actions">
+    <button type="button" class="btn" id="installApp">Install</button>
+    <button type="button" class="ghost" id="dismissInstall">Not now</button>
+  </div>
+</div>
 
 <div id="shell" class="shell" hidden>
   <aside class="drawer" id="drawer">

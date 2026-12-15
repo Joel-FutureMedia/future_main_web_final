@@ -1028,6 +1028,7 @@
         <td>${u.enabled ? pill("Enabled","green") : pill("Disabled","red")}</td>
         <td><div class="row-actions">
           <button type="button" class="mini" data-act="${u.id}" data-kind="${u.enabled ? "disable" : "enable"}">${u.enabled ? "Disable" : "Enable"}</button>
+          <button type="button" class="mini" data-reset="${u.id}">Change Password</button>
           <button type="button" class="mini" data-edit="${u.id}">Access</button>
           <button class="mini danger" data-del="${u.id}">Delete</button>
         </div></td>
@@ -1037,6 +1038,17 @@
     $("#q").addEventListener("input", () => { clearTimeout(pageUsers.t); pageUsers.t = setTimeout(draw, 240); });
     view.onclick = async e => {
       if ("create" in buttonFrom(e).dataset) return userForm();
+      const resetId = buttonFrom(e).dataset.reset;
+      if (resetId) {
+        const note = toast("Sending password email…");
+        try {
+          const res = await api("/api/users/" + resetId + "/change-password", { method: "POST" });
+          toast("Change-password email sent to " + (res.data?.email || "the admin"), "ok", note);
+        } catch (error) {
+          toast(error.message, true, note);
+        }
+        return;
+      }
       const id = buttonFrom(e).dataset.edit || buttonFrom(e).dataset.del || buttonFrom(e).dataset.act;
       if (!id) return;
       if (buttonFrom(e).dataset.del) { if (await confirmDelete("/api/users/" + id, "user")) pageUsers(); return; }
@@ -1744,14 +1756,54 @@
     }
   }
 
+  let pinChallengeId = "";
+  let deferredInstall = null;
+
+  function showLoginStep(step) {
+    $("#loginStep").hidden = step !== "login";
+    $("#pinStep").hidden = step !== "pin";
+    $("#resetStep").hidden = step !== "reset";
+  }
+
+  function hashParams() {
+    const raw = (location.hash || "").replace(/^#\/?/, "");
+    const query = raw.includes("?") ? raw.slice(raw.indexOf("?") + 1) : "";
+    return Object.fromEntries(new URLSearchParams(query).entries());
+  }
+
+  function openResetFromHash() {
+    const params = hashParams();
+    const path = (location.hash || "").replace(/^#\/?/, "").split("?")[0];
+    if (path !== "reset-password" || !params.token) return false;
+    state.token = null;
+    state.user = null;
+    localStorage.removeItem(tokenKey);
+    localStorage.removeItem(userKey);
+    $("#shell").hidden = true;
+    $("#login").hidden = false;
+    showLoginStep("reset");
+    $("#resetForm").dataset.token = params.token;
+    return true;
+  }
+
   $("#loginForm").addEventListener("submit", async ev => {
     ev.preventDefault();
     $("#loginError").hidden = true;
     const button = ev.target.querySelector("[type=submit]");
-    const release = hold(button, "Signing in…");
+    const release = hold(button, "Sending PIN…");
     try {
       const body = Object.fromEntries(new FormData(ev.target).entries());
       const res = await FM.request("/api/auth/login", { method: "POST", body, anonymous: true });
+      if (res.data?.requiresPin) {
+        pinChallengeId = res.data.challengeId;
+        $("#pinEmail").textContent = res.data.email || body.email;
+        $("#pinError").hidden = true;
+        $("#pinForm").reset();
+        showLoginStep("pin");
+        toast("PIN sent to your email", "ok");
+        release();
+        return;
+      }
       toast("Welcome back, " + (res.data.fullName || "admin"), "ok");
       signIn(res.data);
     } catch (error) {
@@ -1761,9 +1813,118 @@
     }
   });
 
+  $("#pinForm").addEventListener("submit", async ev => {
+    ev.preventDefault();
+    $("#pinError").hidden = true;
+    const button = ev.target.querySelector("[type=submit]");
+    const release = hold(button, "Verifying…");
+    try {
+      const pin = new FormData(ev.target).get("pin");
+      const res = await FM.request("/api/auth/verify-pin", {
+        method: "POST",
+        body: { challengeId: pinChallengeId, pin },
+        anonymous: true
+      });
+      toast("Welcome back, " + (res.data.fullName || "admin"), "ok");
+      showLoginStep("login");
+      signIn(res.data);
+    } catch (error) {
+      $("#pinError").hidden = false;
+      $("#pinError").textContent = error.message;
+      release();
+    }
+  });
+
+  $("#resendPin").onclick = async () => {
+    $("#pinError").hidden = true;
+    const release = hold($("#resendPin"), "Sending…");
+    try {
+      const res = await FM.request("/api/auth/resend-pin", {
+        method: "POST",
+        body: { challengeId: pinChallengeId },
+        anonymous: true
+      });
+      pinChallengeId = res.data.challengeId;
+      $("#pinEmail").textContent = res.data.email || $("#pinEmail").textContent;
+      toast("A new PIN is on its way", "ok");
+    } catch (error) {
+      $("#pinError").hidden = false;
+      $("#pinError").textContent = error.message;
+    } finally {
+      release();
+    }
+  };
+
+  $("#backToLogin").onclick = () => {
+    pinChallengeId = "";
+    showLoginStep("login");
+  };
+
+  $("#resetForm").addEventListener("submit", async ev => {
+    ev.preventDefault();
+    $("#resetError").hidden = true;
+    const button = ev.target.querySelector("[type=submit]");
+    const release = hold(button, "Saving…");
+    try {
+      const form = Object.fromEntries(new FormData(ev.target).entries());
+      if (form.password !== form.confirmPassword) throw new Error("Passwords do not match");
+      await FM.request("/api/auth/reset-password", {
+        method: "POST",
+        body: {
+          token: ev.target.dataset.token,
+          password: form.password,
+          confirmPassword: form.confirmPassword
+        },
+        anonymous: true
+      });
+      toast("Password updated. Sign in with your new password.", "ok");
+      location.hash = "#/overview";
+      showLoginStep("login");
+      $("#loginForm").reset();
+    } catch (error) {
+      $("#resetError").hidden = false;
+      $("#resetError").textContent = error.message;
+    } finally {
+      release();
+    }
+  });
+
+  $("#resetToLogin").onclick = () => {
+    location.hash = "#/overview";
+    showLoginStep("login");
+  };
+
+  function registerAdminApp() {
+    if (!("serviceWorker" in navigator)) return;
+    navigator.serviceWorker.register("/admin-sw.js", { scope: "/admin.html" }).catch(() => {});
+  }
+
+  window.addEventListener("beforeinstallprompt", event => {
+    event.preventDefault();
+    if (localStorage.getItem("fm_admin_install_dismissed") === "1") return;
+    deferredInstall = event;
+    $("#installBanner").hidden = false;
+  });
+
+  $("#installApp").onclick = async () => {
+    if (!deferredInstall) return;
+    deferredInstall.prompt();
+    await deferredInstall.userChoice;
+    deferredInstall = null;
+    $("#installBanner").hidden = true;
+  };
+
+  $("#dismissInstall").onclick = () => {
+    localStorage.setItem("fm_admin_install_dismissed", "1");
+    $("#installBanner").hidden = true;
+  };
+
   $("#logout").onclick = () => signOut();
   $("#menuBtn").onclick = e => { e.stopPropagation(); $("#drawer").classList.toggle("open"); };
-  window.addEventListener("hashchange", scheduleRoute);
+  window.addEventListener("hashchange", () => {
+    if (openResetFromHash()) return;
+    scheduleRoute();
+  });
   document.addEventListener("click", e => {
     if (e.target.closest("#drawer") || e.target.closest("#menuBtn")) return;
     $("#drawer").classList.remove("open");
@@ -1773,7 +1934,11 @@
     if (message) toast(message, true);
   });
 
-  if (state.token) {
+  registerAdminApp();
+
+  if (openResetFromHash()) {
+    // password reset screen
+  } else if (state.token) {
     state.user = user();
     $("#login").hidden = true;
     $("#shell").hidden = false;
