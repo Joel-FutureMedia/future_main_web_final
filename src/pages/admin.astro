@@ -38,7 +38,7 @@
       <h1>Enter PIN</h1>
       <p class="login-copy">We sent a 6-digit PIN to <strong id="pinEmail"></strong>. Enter it below to finish signing in.</p>
       <form id="pinForm">
-        <label>6-digit PIN<input name="pin" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required></label>
+        <label>6-digit PIN<input name="pin" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" enterkeyhint="done" spellcheck="false" autocapitalize="off" required></label>
         <p class="login-error" id="pinError" hidden></p>
         <button type="submit">Verify PIN</button>
         <button type="button" class="ghost login-secondary" id="resendPin">Resend PIN</button>

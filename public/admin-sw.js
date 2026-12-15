@@ -1,4 +1,4 @@
-const CACHE = "fm-admin-v2";
+const CACHE = "fm-admin-v3";
 const ASSETS = [
   "/admin.html",
   "/css/admin.css",
@@ -26,6 +26,20 @@ self.addEventListener("fetch", event => {
   if (!url.pathname.startsWith("/admin") && !ASSETS.includes(url.pathname) && !url.pathname.startsWith("/css/admin") && !url.pathname.startsWith("/js/admin") && !url.pathname.startsWith("/js/fm-api") && url.pathname !== "/assets/logo.png" && url.pathname !== "/assets/icon.png") {
     return;
   }
+
+  // Network-first for app shell so login/PIN UI updates are not sticky/laggy from old cache.
+  const networkFirst = url.pathname.endsWith(".js") || url.pathname.endsWith(".css") || url.pathname.endsWith(".html") || url.pathname.endsWith(".webmanifest");
+  if (networkFirst) {
+    event.respondWith(
+      fetch(event.request).then(response => {
+        const copy = response.clone();
+        caches.open(CACHE).then(cache => cache.put(event.request, copy));
+        return response;
+      }).catch(() => caches.match(event.request))
+    );
+    return;
+  }
+
   event.respondWith(
     caches.match(event.request).then(cached => cached || fetch(event.request).then(response => {
       const copy = response.clone();

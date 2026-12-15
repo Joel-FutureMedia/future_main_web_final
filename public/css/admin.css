@@ -29,8 +29,10 @@ img{max-width:100%}
 .login-copy{color:var(--muted);line-height:1.55;margin-bottom:22px}
 .login-card label,.modal label,.form-grid label{display:grid;gap:6px;font-size:13px;font-weight:600;margin-bottom:12px}
 .login-card input,.modal input,.modal select,.modal textarea,.form-grid input,.form-grid select,.form-grid textarea,.filters input,.filters select{
-  width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:#fff;color:var(--ink)
+  width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:#fff;color:var(--ink);
+  touch-action:manipulation
 }
+.login-card input[name=pin]{letter-spacing:.35em;font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
 .login-card button,.btn,.btn-primary{border:0;border-radius:999px;padding:12px 18px;background:var(--red);color:#fff;font-weight:700;cursor:pointer}
 .login-card button{width:100%}
 .btn,.btn-primary{width:auto}
@@ -156,7 +158,8 @@ tr:hover td{background:#fbf8f4}
 .file-miss{display:inline-flex;align-items:center;min-height:56px;font-size:12px;color:var(--muted)}
 .current-file{display:grid;gap:8px;margin-bottom:8px;padding:12px;border:1px dashed var(--line);border-radius:14px;background:#fbf8f4}
 .current-file span{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
-button:disabled{opacity:.7;cursor:progress}
+button:disabled{opacity:.7;cursor:not-allowed}
+button[aria-busy=true]{cursor:progress}
 .modal-card.is-busy{pointer-events:none}
 .view.is-loading::before{content:"";position:absolute;left:22px;right:22px;top:0;height:3px;border-radius:99px;background:#e3564e;z-index:2}
 .view-loading{display:grid;place-items:center;min-height:220px;color:var(--muted);font-weight:650}

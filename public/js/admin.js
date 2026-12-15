@@ -121,10 +121,22 @@
     if (!button) return () => {};
     const previous = button.textContent;
     button.disabled = true;
+    button.setAttribute("aria-busy", "true");
     button.textContent = label;
     return () => {
       button.disabled = false;
+      button.removeAttribute("aria-busy");
       button.textContent = previous;
+    };
+  }
+
+  function debounce(fn, wait = 320) {
+    let timer = 0;
+    return (...args) => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        requestAnimationFrame(() => fn(...args));
+      }, wait);
     };
   }
 
@@ -470,7 +482,7 @@
       </tr>`).join("");
       $("#leadTable").innerHTML = table(["Person", "Phone", "Company", "Source", "Captured", ""], rows);
     };
-    $("#q").addEventListener("input", () => { clearTimeout(pageLeads.t); pageLeads.t = setTimeout(draw, 240); });
+    $("#q").addEventListener("input", debounce(draw, 320));
     $("#sourceFilter").addEventListener("change", draw);
     $("#leadTable").addEventListener("click", async e => {
       const id = buttonFrom(e).dataset.view || buttonFrom(e).dataset.del;
@@ -581,7 +593,7 @@
       </tr>`).join("");
       $("#appTable").innerHTML = table(["Applicant", "Role", "Phone", "Qualification", "Nationality", "Date", ""], rows);
     };
-    $("#q").addEventListener("input", () => { clearTimeout(pageApplications.t); pageApplications.t = setTimeout(draw, 240); });
+    $("#q").addEventListener("input", debounce(draw, 320));
     $("#vacancyFilter").addEventListener("change", draw);
     $("#appTable").addEventListener("click", async e => {
       const id = buttonFrom(e).dataset.view || buttonFrom(e).dataset.del || buttonFrom(e).dataset.cv;
@@ -615,7 +627,7 @@
       </tr>`).join("");
       $("#appTable").innerHTML = table(["Applicant", "Role / source", "Skill", "Nationality", "Date", ""], rows);
     };
-    $("#q").addEventListener("input", () => { clearTimeout(pageFreelancerApplications.t); pageFreelancerApplications.t = setTimeout(draw, 240); });
+    $("#q").addEventListener("input", debounce(draw, 320));
     $("#roleFilter").addEventListener("change", draw);
     $("#appTable").addEventListener("click", async e => {
       const target = buttonFrom(e);
@@ -1035,7 +1047,7 @@
       </tr>`).join("");
       $("#userTable").innerHTML = table(["Name","Email","Role","Department","Status",""], rows);
     };
-    $("#q").addEventListener("input", () => { clearTimeout(pageUsers.t); pageUsers.t = setTimeout(draw, 240); });
+    $("#q").addEventListener("input", debounce(draw, 320));
     view.onclick = async e => {
       if ("create" in buttonFrom(e).dataset) return userForm();
       const resetId = buttonFrom(e).dataset.reset;
@@ -1203,6 +1215,7 @@
         release();
       }
     };
+    const previewSoon = debounce(() => { refresh().catch(() => {}); }, 500);
     $("#tpl").addEventListener("input", e => {
       if (buttonFrom(e).dataset.color) {
         const linked = e.target.closest("label")?.querySelector(`[name="${buttonFrom(e).dataset.color}"]`);
@@ -1210,8 +1223,7 @@
       }
       const colorPick = e.target.name && e.target.closest("label")?.querySelector(`[data-color="${e.target.name}"]`);
       if (colorPick && /^#?[0-9a-fA-F]{6}$/.test(e.target.value)) colorPick.value = e.target.value.startsWith("#") ? e.target.value : "#" + e.target.value;
-      clearTimeout(pageTemplateEditor.t);
-      pageTemplateEditor.t = setTimeout(refresh, 450);
+      previewSoon();
     });
     $("#tplFile").onchange = async ev => {
       if (!ev.target.files[0]) return;
@@ -1758,11 +1770,30 @@
 
   let pinChallengeId = "";
   let deferredInstall = null;
+  let loginBusy = false;
+  let pinBusy = false;
+  let pinSubmitAllowed = false;
 
   function showLoginStep(step) {
     $("#loginStep").hidden = step !== "login";
     $("#pinStep").hidden = step !== "pin";
     $("#resetStep").hidden = step !== "reset";
+    if (step === "pin") {
+      pinBusy = false;
+      pinSubmitAllowed = false;
+      const pinInput = $("#pinForm [name=pin]");
+      const pinButton = $("#pinForm [type=submit]");
+      if (pinButton) {
+        pinButton.disabled = false;
+        pinButton.removeAttribute("aria-busy");
+        pinButton.textContent = "Verify PIN";
+      }
+      $("#pinError").hidden = true;
+      requestAnimationFrame(() => {
+        pinInput?.focus();
+        pinInput?.select?.();
+      });
+    }
   }
 
   function hashParams() {
@@ -1788,8 +1819,10 @@
 
   $("#loginForm").addEventListener("submit", async ev => {
     ev.preventDefault();
+    if (loginBusy) return;
     $("#loginError").hidden = true;
     const button = ev.target.querySelector("[type=submit]");
+    loginBusy = true;
     const release = hold(button, "Sending PIN…");
     try {
       const body = Object.fromEntries(new FormData(ev.target).entries());
@@ -1797,11 +1830,9 @@
       if (res.data?.requiresPin) {
         pinChallengeId = res.data.challengeId;
         $("#pinEmail").textContent = res.data.email || body.email;
-        $("#pinError").hidden = true;
         $("#pinForm").reset();
         showLoginStep("pin");
         toast("PIN sent to your email", "ok");
-        release();
         return;
       }
       toast("Welcome back, " + (res.data.fullName || "admin"), "ok");
@@ -1809,17 +1840,47 @@
     } catch (error) {
       $("#loginError").hidden = false;
       $("#loginError").textContent = error.message;
+    } finally {
+      loginBusy = false;
       release();
     }
   });
 
+  const pinInput = $("#pinForm [name=pin]");
+  const pinSubmit = $("#pinForm [type=submit]");
+
+  // Digits only while typing/pasting — never start verify here.
+  pinInput?.addEventListener("input", () => {
+    const digits = String(pinInput.value || "").replace(/\D/g, "").slice(0, 6);
+    if (pinInput.value !== digits) pinInput.value = digits;
+  });
+
+  // Autofill can submit the form without a real click. Only verify after an explicit action.
+  pinSubmit?.addEventListener("pointerdown", () => { pinSubmitAllowed = true; });
+  pinInput?.addEventListener("keydown", ev => {
+    if (ev.key === "Enter") pinSubmitAllowed = true;
+  });
+
   $("#pinForm").addEventListener("submit", async ev => {
     ev.preventDefault();
+    if (!pinSubmitAllowed) return;
+    pinSubmitAllowed = false;
+    if (pinBusy) return;
+
+    const pin = String(new FormData(ev.target).get("pin") || "").replace(/\D/g, "").slice(0, 6);
+    if (pinInput && pinInput.value !== pin) pinInput.value = pin;
+    if (pin.length !== 6) {
+      $("#pinError").hidden = false;
+      $("#pinError").textContent = "Enter the 6-digit PIN from your email";
+      pinInput?.focus();
+      return;
+    }
+
     $("#pinError").hidden = true;
-    const button = ev.target.querySelector("[type=submit]");
+    const button = pinSubmit || ev.target.querySelector("[type=submit]");
+    pinBusy = true;
     const release = hold(button, "Verifying…");
     try {
-      const pin = new FormData(ev.target).get("pin");
       const res = await FM.request("/api/auth/verify-pin", {
         method: "POST",
         body: { challengeId: pinChallengeId, pin },
@@ -1831,6 +1892,10 @@
     } catch (error) {
       $("#pinError").hidden = false;
       $("#pinError").textContent = error.message;
+      pinInput?.focus();
+      pinInput?.select?.();
+    } finally {
+      pinBusy = false;
       release();
     }
   });
