@@ -204,7 +204,13 @@
       job.location ? `<span>${escape(job.location)}</span>` : "",
       `<span>${isDemo ? "Open until filled" : escape(closingLabel(job.closingDate))}</span>`
     ].filter(Boolean).join("");
+    const imageHtml = job.mediaType === "IMAGE" && job.mediaPath
+      ? `<div class="job-detail-media"><img src="${escape(FM.fileUrl(job.mediaPath))}" alt="${escape(job.title || "")}" onerror="this.closest('.job-detail-media')?.remove()"></div>`
+      : (job.demoImage
+        ? `<div class="job-detail-media"><img src="${escape(job.demoImage)}" alt="${escape(job.title || "")}" onerror="this.closest('.job-detail-media')?.remove()"></div>`
+        : "");
     const modal = pop(`
+      ${imageHtml}
       <div class="job-detail-title">${escape(job.title)}</div>
       <div class="job-detail-meta">${meta}</div>
       <div class="job-detail-body">${formatJobCopy(job.description)}</div>

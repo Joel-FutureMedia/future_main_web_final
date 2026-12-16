@@ -862,24 +862,38 @@
       if (id != null) map[id] = (map[id] || 0) + 1;
       return map;
     }, {});
+    const vacancyStatus = v => {
+      if (!v.published) return pill("Hidden", "amber");
+      if (v.scheduledPublishDate && String(v.scheduledPublishDate) > new Date().toISOString().slice(0, 10)) {
+        return pill("Scheduled " + v.scheduledPublishDate, "amber");
+      }
+      return pill("Live", "green");
+    };
     view.innerHTML = toolbar("Vacancies", `<button type="button" class="btn" data-create style="width:auto">New vacancy</button>`) +
       table(["", "Role", "Status", "Apps", "Closes", ""], (vacanciesRes.data || []).map(v => `<tr>
-        <td>${mediaCell(v.mediaPath, v.mediaType)}</td>
-        <td><b>${escape(v.title)}</b></td>
-        <td>${v.published ? pill("Live","green") : pill("Hidden","amber")}</td>
+        <td>${v.mediaPath ? mediaCell(v.mediaPath, v.mediaType) : "—"}</td>
+        <td><b>${escape(v.title)}</b>${v.scheduledPublishDate ? `<div style="color:var(--muted);font-size:12px">Goes live ${escape(v.scheduledPublishDate)}</div>` : ""}</td>
+        <td>${vacancyStatus(v)}</td>
         <td><button type="button" class="mini" data-apps="${v.id}">${counts[v.id] || 0}</button></td>
         <td>${v.closingDate || "—"}</td>
         <td><div class="row-actions"><button type="button" class="mini" data-act="${v.id}" data-kind="${v.published ? "unpublish" : "publish"}">${v.published ? "Unpublish" : "Publish"}</button><button type="button" class="mini" data-edit="${v.id}">Edit</button><button class="mini danger" data-del="${v.id}">Delete</button></div></td>
       </tr>`).join(""));
     const openVacancyForm = item => multipartForm(item ? "Edit vacancy" : "New vacancy",
-      field("Title", "title", item?.title || "") + field("Closing date", "closingDate", item?.closingDate || "", "date") +
-      currentFile(item) + field(item ? "Replace media" : "Media (image or PDF)", "media", "", "file") +
+      field("Title", "title", item?.title || "") +
+      field("Closing date", "closingDate", item?.closingDate || "", "date") +
+      field("Schedule publish date", "scheduledPublishDate", item?.scheduledPublishDate || "", "date") +
+      `<p class="full" style="margin:-4px 0 10px;color:var(--muted);font-size:13px;font-weight:500">Leave schedule empty to post now. Pick a future date to publish automatically on that day.</p>` +
+      (item?.mediaPath ? currentFile(item) : "") +
+      field(item?.mediaPath ? "Replace image / PDF (optional)" : "Image / PDF (optional)", "media", "", "file") +
       `<label>Published <select name="published"><option value="true" ${item?.published !== false ? "selected" : ""}>Yes</option><option value="false" ${item?.published === false ? "selected" : ""}>No</option></select></label>` +
       field("Description", "description", item?.description || "", "textarea"),
       ev => saveForm(ev, "Saving vacancy…", item ? "Vacancy updated" : "Vacancy created", async () => {
         const fd = new FormData(ev.target);
-        if (!item && !fd.get("media")?.size) throw new Error("Choose an image or PDF for this vacancy");
-        if (item && !fd.get("media")?.size) fd.delete("media");
+        if (!fd.get("media")?.size) fd.delete("media");
+        const closing = fd.get("closingDate");
+        if (closing == null || String(closing).trim() === "") fd.delete("closingDate");
+        // Always send schedule field so clearing the date removes a previous schedule.
+        if (!fd.has("scheduledPublishDate")) fd.set("scheduledPublishDate", "");
         await api(item ? "/api/vacancies/" + item.id : "/api/vacancies", { method: item ? "PUT" : "POST", form: true, body: fd });
         return pageVacancies;
       }));
