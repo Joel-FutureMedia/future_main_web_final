@@ -373,6 +373,10 @@
     return `<a class="card" ${extra} data-bg="url(${img})"><span class="tag">${tag}</span><h3>${title}</h3><p>${text}</p></a>`;
   }
 
+  function newsStoryCard(title, img, extra) {
+    return `<a class="card news-story-card" ${extra} data-bg="url(${img})"><h3>${title}</h3><span class="news-read-more">Read more</span></a>`;
+  }
+
   function paintCards(grid, html) {
     grid.innerHTML = html;
     grid.querySelectorAll(".card").forEach(el => {
@@ -383,6 +387,10 @@
 
   function paintDemo(grid, items, href) {
     paintCards(grid, items.map(([tag, title, text, img]) => storyCard(tag, title, text, img, `href="${href}"`)).join(""));
+  }
+
+  function paintNewsDemo(grid, items) {
+    paintCards(grid, items.map(([, title, , img]) => newsStoryCard(title, img, `href="#stories"`)).join(""));
   }
 
   function bindStoryPop(grid, path) {
@@ -408,17 +416,24 @@
     }).join("");
   }
 
+  function newsLiveCards(items) {
+    return items.map(item => {
+      const img = item.mediaPath ? FM.fileUrl(item.mediaPath) : "/assets/landingpage_image.webp";
+      return newsStoryCard(escape(item.title), img, `href="#" data-id="${item.id}"`);
+    }).join("");
+  }
+
   async function news() {
     const grid = $("#newsGrid");
     if (!grid) return;
     try {
       const res = await FM.request("/api/news/public");
       const items = res.data || [];
-      if (!items.length) { paintDemo(grid, demoNews, "/news.html"); return; }
-      paintCards(grid, liveCards(items, "News"));
+      if (!items.length) { paintNewsDemo(grid, demoNews); return; }
+      paintCards(grid, newsLiveCards(items));
       bindStoryPop(grid, "/api/news/public/");
     } catch (error) {
-      paintDemo(grid, demoNews, "/news.html");
+      paintNewsDemo(grid, demoNews);
     }
   }
 
@@ -799,11 +814,9 @@
       if (!items.length) return; // keep Astro demo cards until CMS publishes news
       wrap.innerHTML = items.map(item => {
         const img = item.mediaPath ? FM.fileUrl(item.mediaPath) : "/assets/news/news01.webp";
-        const text = (item.description || "").replace(/<[^>]+>/g, "").slice(0, 140);
-        return `<a class="card reveal-in" href="/news.html" style="background-image:url('${escape(img)}')">
-          <span class="tag">News</span>
+        return `<a class="card news-story-card reveal-in" href="/news.html" style="background-image:url('${escape(img)}')">
           <h3>${escape(item.title)}</h3>
-          <p>${escape(text)}</p>
+          <span class="news-read-more">Read more</span>
         </a>`;
       }).join("");
     } catch {}

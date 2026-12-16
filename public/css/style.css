@@ -364,7 +364,17 @@ body.news-page .news-section-intro{max-width:620px;margin:0 auto 40px;text-align
 body.news-page .news-section-intro h2{font-size:clamp(28px,3.2vw,42px);font-weight:700;letter-spacing:-.02em;margin:0 0 12px;text-transform:none}
 body.news-page .news-section-intro p{font-size:17px;line-height:1.55;opacity:.88;margin:0}
 body.news-page .news-section .cards,body.news-page .upc .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:48px}
-body.news-page .card{height:377px;border-radius:39px}
+body.news-page .card{height:340px;border-radius:39px}
+body.news-page .card.news-story-card,
+.card.news-story-card{justify-content:flex-end;gap:14px}
+body.news-page .card.news-story-card h3,
+.card.news-story-card h3{font-size:clamp(18px,1.5vw,22px);line-height:1.3;letter-spacing:0;font-weight:700;max-width:22ch;margin:0}
+body.news-page .card.news-story-card p,
+.card.news-story-card p{display:none}
+body.news-page .card.news-story-card .tag,
+.card.news-story-card .tag{display:none}
+.news-read-more{display:inline-flex;align-items:center;justify-content:center;width:fit-content;padding:10px 18px;border-radius:999px;background:#E3564E;color:#fff;font-size:13px;font-weight:700;letter-spacing:.02em;box-shadow:0 8px 18px rgba(0,0,0,.22)}
+.card.news-story-card:hover .news-read-more{background:#fff;color:#0a1550}
 body.news-page .upc{padding:0;margin:0}
 @media(max-width:900px){
 body.news-page .news-landing{padding:120px 6vw 56px;min-height:92vh;align-items:center}
@@ -1029,6 +1039,7 @@ html{overflow-x:clip}
 .cards,.ev,body.news-page .news-section .cards,body.conf .upc .cards,body.outdoor .upc .cards{grid-template-columns:1fr;gap:22px}
 .card,body.news-page .card,body.conf .upc .card,body.outdoor .upc .card{height:auto;min-height:280px;border-radius:28px;padding:24px}
 .card h3{font-size:28px}
+.card.news-story-card h3,body.news-page .card.news-story-card h3{font-size:clamp(17px,4.2vw,20px)}
 .wrap{padding:48px 16px}
 .bintro,.brandstage .slide.bintro{padding:96px 16px 88px}
 .brand,.brandstage .slide.brand{padding:96px 16px 32px}
