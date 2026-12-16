@@ -1419,32 +1419,56 @@
     view.innerHTML = toolbar("Offers", `<button type="button" class="ghost" data-newcat>New category</button><button type="button" class="btn" data-create style="width:auto">Add offer</button>`)
       + `<div class="filters" style="margin-bottom:14px"><button type="button" class="mini ${brand ? "" : "on"}" data-brand="">All brands</button>${brands.map(name => `<button type="button" class="mini ${name === brand ? "on" : ""}" data-brand="${escape(name)}">${escape(name)}</button>`).join("")}</div>`
       + table(["", "Offer", "Brand", "Category", "Status", ""], rows);
-    const categoryOptions = categories.map(category => `<option value="${category.id}">${escape(category.label)}</option>`).join("");
-    const open = item => multipartForm(item ? "Edit offer" : "New offer",
-      field("Title", "title", item?.title || "") +
-      field("Brand", "brandName", item?.brandName || "") +
-      field("Brand key", "brandKey", item?.brandKey || "") +
-      `<label>Category<select name="categoryId">${categoryOptions}</select></label>` +
-      field("Short line", "subtitle", item?.subtitle || "") +
-      field("When", "whenText", item?.whenText || "") +
-      field("With", "withHost", item?.withHost || "") +
-      field("Description", "description", item?.description || "", "textarea") +
-      field("What the sponsor receives, one per line", "benefits", item?.benefits || "", "textarea") +
-      field("Prime note", "prime", item?.prime || "", "textarea") +
-      `<label>Image fit<select name="fit"><option value="cover" ${item?.fit !== "contain" ? "selected" : ""}>Cover</option><option value="contain" ${item?.fit === "contain" ? "selected" : ""}>Contain</option></select></label>` +
-      `<label>Published <select name="published"><option value="true" ${item?.published !== false ? "selected" : ""}>Yes</option><option value="false">No</option></select></label>` +
-      field("Order", "sortOrder", item?.sortOrder ?? "", "number") +
-      (item ? `<input type="hidden" name="slug" value="${escape(item.slug || "")}">` : "") +
-      (item?.imageUrl ? currentFile({ imagePath: item.imageUrl }) : "") +
-      field(item ? "Replace image" : "Image", "image", "", "file", "full"),
-      ev => saveForm(ev, "Saving offer…", "Offer saved", async () => {
-        const fd = new FormData(ev.target);
-        if (!fd.get("title") || !fd.get("brandName")) throw new Error("Title and brand are required");
-        if (!item && !fd.get("image")?.size) throw new Error("Choose an image");
-        if (item && !fd.get("image")?.size) fd.delete("image");
-        await api(item ? "/api/offers/" + item.id : "/api/offers", { method: item ? "PUT" : "POST", form: true, body: fd });
-        return pageOffers;
-      }));
+    const categoryOptions = categories.length
+      ? categories.map(category => `<option value="${category.id}">${escape(category.label)}</option>`).join("")
+      : `<option value="">Create a category first</option>`;
+    const open = item => {
+      // Prefill objects like { brandName } are NOT edits — only real DB rows have an id.
+      const editing = !!(item && item.id != null && String(item.id) !== "undefined" && String(item.id) !== "null");
+      if (!editing && !categories.length) {
+        toast("Create an offer category first", true);
+        return;
+      }
+      multipartForm(editing ? "Edit offer" : "New offer",
+        field("Title", "title", item?.title || "") +
+        field("Brand", "brandName", item?.brandName || "") +
+        field("Brand key", "brandKey", item?.brandKey || "") +
+        `<label>Category<select name="categoryId" required>${categoryOptions}</select></label>` +
+        field("Short line", "subtitle", item?.subtitle || "") +
+        field("When", "whenText", item?.whenText || "") +
+        field("With", "withHost", item?.withHost || "") +
+        field("Description", "description", item?.description || "", "textarea") +
+        field("What the sponsor receives, one per line", "benefits", item?.benefits || "", "textarea") +
+        field("Prime note", "prime", item?.prime || "", "textarea") +
+        `<label>Image fit<select name="fit"><option value="cover" ${item?.fit !== "contain" ? "selected" : ""}>Cover</option><option value="contain" ${item?.fit === "contain" ? "selected" : ""}>Contain</option></select></label>` +
+        `<label>Published <select name="published"><option value="true" ${item?.published !== false ? "selected" : ""}>Yes</option><option value="false">No</option></select></label>` +
+        field("Order", "sortOrder", item?.sortOrder != null ? item.sortOrder : "", "number") +
+        (editing ? `<input type="hidden" name="slug" value="${escape(item.slug || "")}">` : "") +
+        (item?.imageUrl ? currentFile({ imagePath: item.imageUrl }) : "") +
+        `<label class="full">${editing ? "Replace cover (1920×1080 / 16:9)" : "Cover image (1920×1080 / 16:9)"}<input type="file" name="image" accept="image/*"><small style="font-weight:500;color:var(--muted)">Images are cropped and fitted to 1920×1080 (16:9).</small></label>`,
+        ev => saveForm(ev, "Saving offer…", editing ? "Offer updated" : "Offer published", async () => {
+          const fd = new FormData(ev.target);
+          const categoryId = String(fd.get("categoryId") || "").trim();
+          if (!fd.get("title") || !fd.get("brandName")) throw new Error("Title and brand are required");
+          if (!categoryId || categoryId === "undefined" || categoryId === "null") {
+            throw new Error("Choose an offer category");
+          }
+          if (!editing && !fd.get("image")?.size) throw new Error("Choose a cover image");
+          if (editing && !fd.get("image")?.size) fd.delete("image");
+          ["brandKey", "subtitle", "description", "whenText", "withHost", "benefits", "prime", "sortOrder", "slug"].forEach(key => {
+            const value = fd.get(key);
+            if (value == null || String(value).trim() === "") fd.delete(key);
+          });
+          await api(editing ? "/api/offers/" + item.id : "/api/offers", {
+            method: editing ? "PUT" : "POST",
+            form: true,
+            body: fd
+          });
+          return pageOffers;
+        }));
+      const select = document.querySelector("#mform select[name=categoryId]");
+      if (select && item?.category?.id) select.value = String(item.category.id);
+    };
     view.onclick = async e => {
       const btn = buttonFrom(e);
       if (btn.dataset.brand != null && btn.dataset.brand !== undefined && !btn.dataset.edit && !btn.dataset.del && !("create" in btn.dataset)) {
@@ -1467,8 +1491,6 @@
       if (btn.dataset.edit) {
         const item = offers.find(offer => String(offer.id) === btn.dataset.edit);
         open(item);
-        const select = document.querySelector("#mform select[name=categoryId]");
-        if (select && item?.category?.id) select.value = String(item.category.id);
         return;
       }
       if (btn.dataset.del && await confirmDelete("/api/offers/" + btn.dataset.del, "offer")) pageOffers();

@@ -150,7 +150,7 @@ tr:hover td{background:#fbf8f4}
 .color input[type=color]{width:42px;height:38px;padding:0;border:0;background:none}
 .thumbs{display:flex;gap:8px;flex-wrap:wrap}
 .thumbs img,.media{width:72px;height:72px;object-fit:cover;border-radius:10px;background:#eee}
-.list-media{width:108px;height:72px;object-fit:cover;border-radius:12px;background:#0c1628;display:block}
+.list-media{width:128px;height:72px;aspect-ratio:16/9;object-fit:cover;object-position:center;border-radius:12px;background:#0c1628;display:block}
 .list-media.contain{object-fit:contain;padding:6px}
 .media-link{display:inline-flex;border-radius:12px;overflow:hidden;background:#0c1628}
 .file-chip{display:inline-flex;align-items:center;gap:8px;max-width:220px;padding:10px 12px;border-radius:12px;background:#f6f3ee;border:1px solid var(--line);font-size:12px;font-weight:700;line-height:1.3;word-break:break-word;color:var(--ink)}
