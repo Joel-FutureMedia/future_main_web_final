@@ -154,6 +154,7 @@
       const refresh = await work(ev);
       toast(success, "ok", note);
       closeModal();
+      keepSessionAlive();
       if (typeof refresh === "function") {
         try { await refresh(); } catch (error) {
           toast(error.message || "Saved, but the list could not refresh", true);
@@ -165,6 +166,23 @@
     } finally {
       state.saving = false;
       card?.classList.remove("is-busy");
+    }
+  }
+
+  async function keepSessionAlive() {
+    const token = state.token || localStorage.getItem(tokenKey);
+    if (!token) return;
+    try {
+      const res = await FM.request("/api/auth/refresh", { method: "POST", token, timeoutMs: 15000 });
+      if (res.data?.token) {
+        state.token = res.data.token;
+        localStorage.setItem(tokenKey, res.data.token);
+        const next = Object.assign({}, user() || {}, res.data);
+        state.user = next;
+        localStorage.setItem(userKey, JSON.stringify(next));
+      }
+    } catch {
+      // Stay on the current token; do not bounce the admin out for a soft refresh miss.
     }
   }
 
@@ -205,11 +223,23 @@
   }
 
   async function api(path, options = {}) {
+    // Always rehydrate the token so a long upload/session never loses the signed-in state.
+    const token = state.token || localStorage.getItem(tokenKey);
+    if (token && token !== state.token) state.token = token;
     try {
-      return await FM.request(path, Object.assign({ token: state.token, timeoutMs: options.form ? 90000 : 20000 }, options));
+      return await FM.request(path, Object.assign({
+        token,
+        timeoutMs: options.form ? 180000 : 45000
+      }, options));
     } catch (error) {
+      // Only force sign-out on a real auth failure, never on timeouts/network blips (no status).
       if (error.status === 401) {
-        if (!location.hash.includes("login")) signOut(true);
+        const message = String(error.message || "").toLowerCase();
+        const authFailure = message.includes("sign in") || message.includes("unauthorized") || message.includes("token") || message.includes("expired");
+        if (authFailure && !location.hash.includes("login")) {
+          signOut(true);
+          toast("Your session expired. Please sign in again.", true);
+        }
       }
       throw error;
     }
@@ -436,7 +466,7 @@
         <section class="card">
           <h2>Content health</h2>
           <div class="activity">
-            <article><span>News pending</span><b>${content.newsPending || 0}</b><span>${pill((content.newsApproved || 0) + " live", "green")}</span></article>
+            <article><span>News live</span><b>${content.newsApproved || content.news || 0}</b><span>${content.news || 0} total</span></article>
             <article><span>Vacancies live</span><b>${content.vacanciesLive || 0}</b><span>${content.vacancies || 0} total</span></article>
             <article><span>Campaigns sent</span><b>${content.campaignsSent || 0}</b><span>${content.campaignsDraft || 0} drafts</span></article>
             <article><span>Gallery / events</span><b>${content.gallery || 0}</b><span>${content.events || 0} events</span></article>
@@ -665,43 +695,29 @@
 
   async function pageNews() {
     const filter = pageNews.filter || "all";
-    const path = filter === "pending" ? "/api/news/pending" : filter === "mine" ? "/api/news/my" : "/api/news";
+    const path = filter === "mine" ? "/api/news/my" : "/api/news";
     const res = await api(path);
     const rows = (res.data || []).map(n => `<tr>
       <td>${mediaCell(n.mediaPath, n.mediaType)}</td>
       <td><b>${escape(n.title)}</b></td>
-      <td>${n.approvalStatus === "APPROVED" ? pill("Approved","green") : n.approvalStatus === "REJECTED" ? pill("Rejected","red") : pill("Pending","amber")}</td>
+      <td>${pill("Live", "green")}</td>
       <td>${escape(n.createdBy?.fullName)}</td>
       <td>${fmt(n.createdDate)}</td>
       <td><div class="row-actions">
-        ${n.approvalStatus === "PENDING" ? `<button type="button" class="mini" data-act="${n.id}" data-kind="approve">Approve</button><button type="button" class="mini" data-act="${n.id}" data-kind="reject">Reject</button>` : ""}
         <button type="button" class="mini" data-edit="${n.id}">Edit</button>
         <button class="mini danger" data-del="${n.id}">Delete</button>
       </div></td>
     </tr>`).join("");
     view.innerHTML = toolbar("News", `<div class="filters">
       <button class="mini ${filter === "all" ? "on" : ""}" data-filter="all">All</button>
-      <button class="mini ${filter === "pending" ? "on" : ""}" data-filter="pending">Pending</button>
       <button class="mini ${filter === "mine" ? "on" : ""}" data-filter="mine">Mine</button>
     </div><button type="button" class="btn" data-create style="width:auto">New story</button>`) + table(["", "Title", "Status", "Author", "Date", ""], rows);
     view.onclick = async e => {
       if (buttonFrom(e).dataset.filter) { pageNews.filter = buttonFrom(e).dataset.filter; return pageNews(); }
       if ("create" in buttonFrom(e).dataset) return newsForm();
-      const id = buttonFrom(e).dataset.edit || buttonFrom(e).dataset.del || buttonFrom(e).dataset.act;
+      const id = buttonFrom(e).dataset.edit || buttonFrom(e).dataset.del;
       if (!id) return;
       if (buttonFrom(e).dataset.del) { if (await confirmDelete("/api/news/" + id, "story")) pageNews(); return; }
-      if (buttonFrom(e).dataset.kind === "approve") {
-        const note = toast("Approving story…", "pending");
-        await api("/api/news/" + id + "/approve", { method: "PUT" });
-        toast("Story approved", "ok", note);
-        return pageNews();
-      }
-      if (buttonFrom(e).dataset.kind === "reject") {
-        const note = toast("Rejecting story…", "pending");
-        await api("/api/news/" + id + "/reject", { method: "PUT" });
-        toast("Story rejected", "ok", note);
-        return pageNews();
-      }
       newsForm((await api("/api/news/" + id)).data);
     };
   }
@@ -712,9 +728,9 @@
       ${currentFile(item)}
       ${field(item ? "Replace media" : "Media", "media", "", "file")}
       ${field("Description", "description", item?.description || "", "textarea")}
-      <div class="modal-actions full"><button type="button" class="ghost" data-close type="button">Cancel</button><button type="submit">Save</button></div>
+      <div class="modal-actions full"><button type="button" class="ghost" data-close type="button">Cancel</button><button type="submit">${item ? "Update" : "Publish"}</button></div>
     </form>`);
-    $("#mform").onsubmit = ev => saveForm(ev, "Saving story…", item ? "Story updated" : "Story created", async () => {
+    $("#mform").onsubmit = ev => saveForm(ev, item ? "Updating story…" : "Publishing story…", item ? "Story updated" : "Story published live", async () => {
       const fd = new FormData(ev.target);
       if (!item && !fd.get("media")?.size) throw new Error("Choose an image or video for this story");
       if (item && !fd.get("media")?.size) fd.delete("media");
@@ -2000,6 +2016,10 @@
   });
 
   registerAdminApp();
+  setInterval(keepSessionAlive, 6 * 60 * 60 * 1000);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && state.token) keepSessionAlive();
+  });
 
   if (openResetFromHash()) {
     // password reset screen
@@ -2010,5 +2030,6 @@
     $("#who").textContent = (state.user?.fullName || "") + " · " + personLabel(state.user);
     renderNav();
     scheduleRoute();
+    keepSessionAlive();
   }
 })();
