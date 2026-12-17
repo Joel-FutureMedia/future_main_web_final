@@ -391,7 +391,7 @@
       const multiple = name === "images" ? "multiple" : "";
       return `<label class="${extra}">${label}<input type="file" name="${name}" ${multiple} ${accept}></label>`;
     }
-    return `<label>${label}<input name="${name}" type="${type}" value="${escape(value)}"></label>`;
+    return `<label>${label}<input name="${name}" type="${type}" value="${escape(value)}" ${extra}></label>`;
   }
 
   async function confirmDelete(path, label) {
@@ -631,7 +631,10 @@
       if (buttonFrom(e).dataset.del) { if (await confirmDelete("/api/applications/" + id, "application")) pageApplications(); return; }
       if (buttonFrom(e).dataset.cv) { await download("/api/applications/" + id + "/cv", "cv"); return; }
       const item = (await api("/api/applications/" + id)).data;
-      openModal(`<h2>${escape(item.name)} ${escape(item.surname)}</h2>${dl({ Role: item.vacancy?.title, Email: item.email || "—", Telephone: item.telephone || "—", DOB: item.dateOfBirth, Qualification: item.highestQualification, Experience: item.workExperience, Namibian: item.namibian ? "Yes" : "No", Date: fmt(item.appliedDate) })}<div class="modal-actions"><button type="button" class="ghost" data-close>Close</button><button data-cv="${item.id}">Download CV</button></div>`);
+      const inbox = item.vacancy?.notificationEmail
+        ? `${item.vacancy.notificationEmail} and vacancies@futuremedia.com.na`
+        : "vacancies@futuremedia.com.na";
+      openModal(`<h2>${escape(item.name)} ${escape(item.surname)}</h2>${dl({ Role: item.vacancy?.title, "Sent to": inbox, Email: item.email || "—", Telephone: item.telephone || "—", DOB: item.dateOfBirth, Qualification: item.highestQualification, Experience: item.workExperience, Namibian: item.namibian ? "Yes" : "No", Date: fmt(item.appliedDate) })}<div class="modal-actions"><button type="button" class="ghost" data-close>Close</button><button data-cv="${item.id}">Download CV</button></div>`);
     });
     draw();
   }
@@ -872,14 +875,16 @@
     view.innerHTML = toolbar("Vacancies", `<button type="button" class="btn" data-create style="width:auto">New vacancy</button>`) +
       table(["", "Role", "Status", "Apps", "Closes", ""], (vacanciesRes.data || []).map(v => `<tr>
         <td>${v.mediaPath ? mediaCell(v.mediaPath, v.mediaType) : "—"}</td>
-        <td><b>${escape(v.title)}</b>${v.scheduledPublishDate ? `<div style="color:var(--muted);font-size:12px">Goes live ${escape(v.scheduledPublishDate)}</div>` : ""}</td>
+        <td><b>${escape(v.title)}</b><div style="color:var(--muted);font-size:12px">${escape(v.notificationEmail || "Add an application email")}</div>${v.scheduledPublishDate ? `<div style="color:var(--muted);font-size:12px">Goes live ${escape(v.scheduledPublishDate)}</div>` : ""}</td>
         <td>${vacancyStatus(v)}</td>
         <td><button type="button" class="mini" data-apps="${v.id}">${counts[v.id] || 0}</button></td>
         <td>${v.closingDate || "—"}</td>
         <td><div class="row-actions"><button type="button" class="mini" data-act="${v.id}" data-kind="${v.published ? "unpublish" : "publish"}">${v.published ? "Unpublish" : "Publish"}</button><button type="button" class="mini" data-edit="${v.id}">Edit</button><button class="mini danger" data-del="${v.id}">Delete</button></div></td>
       </tr>`).join(""));
     const openVacancyForm = item => multipartForm(item ? "Edit vacancy" : "New vacancy",
-      field("Title", "title", item?.title || "") +
+      field("Title", "title", item?.title || "", "text", "required") +
+      field("Application email", "notificationEmail", item?.notificationEmail || "", "email", "required placeholder=\"hiring@futuremedia.com.na\"") +
+      `<p class="full" style="margin:-4px 0 10px;color:var(--muted);font-size:13px;font-weight:500">Every application is emailed to vacancies@futuremedia.com.na and to this address.</p>` +
       field("Closing date", "closingDate", item?.closingDate || "", "date") +
       field("Schedule publish date", "scheduledPublishDate", item?.scheduledPublishDate || "", "date") +
       `<p class="full" style="margin:-4px 0 10px;color:var(--muted);font-size:13px;font-weight:500">Leave schedule empty to post now. Pick a future date to publish automatically on that day.</p>` +
@@ -903,9 +908,13 @@
       if (btn.dataset.apps) { location.hash = "#/applications"; return; }
       if (btn.dataset.act) {
         const note = toast(btn.dataset.kind === "publish" ? "Publishing vacancy…" : "Hiding vacancy…", "pending");
-        await api("/api/vacancies/" + btn.dataset.act + "/" + btn.dataset.kind, { method: "PUT" });
-        toast(btn.dataset.kind === "publish" ? "Vacancy is live" : "Vacancy hidden", "ok", note);
-        pageVacancies();
+        try {
+          await api("/api/vacancies/" + btn.dataset.act + "/" + btn.dataset.kind, { method: "PUT" });
+          toast(btn.dataset.kind === "publish" ? "Vacancy is live" : "Vacancy hidden", "ok", note);
+          pageVacancies();
+        } catch (error) {
+          toast(error.message || "Could not update this vacancy", true, note);
+        }
         return;
       }
       if (btn.dataset.edit) {

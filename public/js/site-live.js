@@ -311,7 +311,7 @@
       note("#applyNote", "Sending your application…", true);
       try {
         await FM.request("/api/applications/apply", { method: "POST", form: true, body: fd, timeoutMs: 90000 });
-        note("#applyNote", "Application received. We’ll be in touch.", true);
+        note("#applyNote", "Application received. A confirmation email is on its way.", true);
         ev.target.querySelector("[type=submit]").disabled = true;
         ev.target.querySelector("[type=submit]").textContent = "Application sent";
       } catch (error) {

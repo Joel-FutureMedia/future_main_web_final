@@ -1,4 +1,4 @@
-const CACHE = "fm-admin-v4";
+const CACHE = "fm-admin-v5";
 const ASSETS = [
   "/admin.html",
   "/css/admin.css",
