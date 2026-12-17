@@ -875,7 +875,7 @@
     view.innerHTML = toolbar("Vacancies", `<button type="button" class="btn" data-create style="width:auto">New vacancy</button>`) +
       table(["", "Role", "Status", "Apps", "Closes", ""], (vacanciesRes.data || []).map(v => `<tr>
         <td>${v.mediaPath ? mediaCell(v.mediaPath, v.mediaType) : "—"}</td>
-        <td><b>${escape(v.title)}</b><div style="color:var(--muted);font-size:12px">${escape(v.notificationEmail || "Add an application email")}</div>${v.scheduledPublishDate ? `<div style="color:var(--muted);font-size:12px">Goes live ${escape(v.scheduledPublishDate)}</div>` : ""}</td>
+        <td><b>${escape(v.title)}</b><div style="color:var(--muted);font-size:12px">${escape(v.notificationEmail || "Add a redirect email")}</div>${v.scheduledPublishDate ? `<div style="color:var(--muted);font-size:12px">Goes live ${escape(v.scheduledPublishDate)}</div>` : ""}</td>
         <td>${vacancyStatus(v)}</td>
         <td><button type="button" class="mini" data-apps="${v.id}">${counts[v.id] || 0}</button></td>
         <td>${v.closingDate || "—"}</td>
@@ -883,7 +883,7 @@
       </tr>`).join(""));
     const openVacancyForm = item => multipartForm(item ? "Edit vacancy" : "New vacancy",
       field("Title", "title", item?.title || "", "text", "required") +
-      field("Application email", "notificationEmail", item?.notificationEmail || "", "email", "required placeholder=\"hiring@futuremedia.com.na\"") +
+      field("Redirect Email", "notificationEmail", item?.notificationEmail || "", "email", "required placeholder=\"hiring@futuremedia.com.na\"") +
       `<p class="full" style="margin:-4px 0 10px;color:var(--muted);font-size:13px;font-weight:500">Every application is emailed to vacancies@futuremedia.com.na and to this address.</p>` +
       field("Closing date", "closingDate", item?.closingDate || "", "date") +
       field("Schedule publish date", "scheduledPublishDate", item?.scheduledPublishDate || "", "date") +
