@@ -454,37 +454,24 @@
     };
   }
 
-  const demoFreelance = [
-    { id: "demo-voice", title: "Voice Artist", closingDate: null, description: "<p>Record radio and brand audio with our in-house production team.</p>" },
-    { id: "demo-camera", title: "Camera Operator", closingDate: null, description: "<p>Shoot commercials, social and conference content across Namibia.</p>" },
-    { id: "demo-designer", title: "Graphic Designer", closingDate: null, description: "<p>Create on-brand stills, motion and social assets for Future Media campaigns.</p>" }
-  ];
-
   async function freelancers() {
     const grid = $("#freelanceGrid");
     if (!grid) return;
-    const bind = (items, isDemo) => {
+    const bind = items => {
+      if (!items.length) {
+        grid.innerHTML = `<p class="jobs-empty">No open position at the moment.</p>`;
+        return;
+      }
       grid.innerHTML = items.map(role => `
-        <article class="job-card" data-id="${escape(String(role.id))}" ${isDemo ? 'data-demo="1"' : ""}>
+        <article class="job-card" data-id="${escape(String(role.id))}">
           <div class="job-copy">
             <h3>${escape(role.title)}</h3>
-            <small>${isDemo ? "Join our freelance list" : closingLabel(role.closingDate)}</small>
+            <small>${closingLabel(role.closingDate)}</small>
           </div>
         </article>`).join("");
       grid.onclick = async e => {
         const card = e.target.closest(".job-card");
         if (!card) return;
-        if (card.dataset.demo === "1") {
-          const role = demoFreelance.find(item => String(item.id) === card.dataset.id);
-          if (!role) return;
-          pop(`
-            <div class="job-detail-title">${escape(role.title)}</div>
-            <div class="job-detail-body">${formatJobCopy(role.description)}</div>
-            <p class="fm-lead">Demo role while live freelance posts sync. Email your portfolio to <a href="mailto:sales@futuremedia.com.na">sales@futuremedia.com.na</a>.</p>
-            <div class="pop-actions"><button class="btn ghost" data-close type="button">Close</button><a class="btn" href="mailto:sales@futuremedia.com.na?subject=${encodeURIComponent("Freelance: " + role.title)}">Email portfolio</a></div>
-          `, "pop-card job-detail");
-          return;
-        }
         try {
           const role = (await FM.request("/api/freelancers/public/" + card.dataset.id)).data;
           const modal = pop(`
@@ -500,11 +487,9 @@
     };
     try {
       const res = await FM.request("/api/freelancers/public");
-      const items = res.data || [];
-      if (!items.length) { bind(demoFreelance, true); return; }
-      bind(items, false);
+      bind(res.data || []);
     } catch (error) {
-      bind(demoFreelance, true);
+      bind([]);
     }
   }
 
