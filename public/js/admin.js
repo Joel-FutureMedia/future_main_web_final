@@ -614,7 +614,7 @@
           : await api("/api/applications");
       const rows = (res.data || []).map(a => `<tr>
         <td><b>${escape(a.name)} ${escape(a.surname)}</b><div class="muted">${escape(a.email || "")}</div></td>
-        <td>${pill("Application","navy")} ${escape(a.vacancy?.title)}</td>
+        <td>${pill("Application","navy")} ${escape(a.vacancy?.title || a.roleTitle || "Removed vacancy")}</td>
         <td>${escape(a.telephone || "—")}</td>
         <td>${escape(a.highestQualification)}</td>
         <td>${a.namibian ? "Namibian" : "Other"}</td>
@@ -634,7 +634,7 @@
       const inbox = item.vacancy?.notificationEmail
         ? `${item.vacancy.notificationEmail} and vacancies@futuremedia.com.na`
         : "vacancies@futuremedia.com.na";
-      openModal(`<h2>${escape(item.name)} ${escape(item.surname)}</h2>${dl({ Role: item.vacancy?.title, "Sent to": inbox, Email: item.email || "—", Telephone: item.telephone || "—", DOB: item.dateOfBirth, Qualification: item.highestQualification, Experience: item.workExperience, Namibian: item.namibian ? "Yes" : "No", Date: fmt(item.appliedDate) })}<div class="modal-actions"><button type="button" class="ghost" data-close>Close</button><button data-cv="${item.id}">Download CV</button></div>`);
+      openModal(`<h2>${escape(item.name)} ${escape(item.surname)}</h2>${dl({ Role: item.vacancy?.title || item.roleTitle || "Removed vacancy", "Sent to": inbox, Email: item.email || "—", Telephone: item.telephone || "—", DOB: item.dateOfBirth, Qualification: item.highestQualification, Experience: item.workExperience, Namibian: item.namibian ? "Yes" : "No", Date: fmt(item.appliedDate) })}<div class="modal-actions"><button type="button" class="ghost" data-close>Close</button><button data-cv="${item.id}">Download CV</button></div>`);
     });
     draw();
   }
