@@ -95,87 +95,6 @@
     return `<img src="${escape(FM.fileUrl(job.mediaPath))}" alt="${escape(job.title || "")}" onerror="this.remove()">`;
   }
 
-  const demoVacancies = [
-    {
-      id: "demo-radio-producer",
-      title: "Radio Producer",
-      closingDate: null,
-      location: "Windhoek",
-      department: "Broadcast",
-      description: [
-        "About the role",
-        "Join our broadcast team and help craft shows that keep Namibia listening, from daily drive-time to special series across the Future Media network.",
-        "You’ll bring",
-        "- Strong editorial judgement and on-air instincts",
-        "- Experience producing live or recorded radio content",
-        "- Clear communication with presenters, clients and sales",
-        "You’ll do",
-        "- Plan and produce daily and weekly shows",
-        "- Coordinate guests, segments and promotions",
-        "- Work with brand teams on campaign integrations",
-        "What’s in it for you",
-        "- A seat in Namibia’s leading media family",
-        "- Creative briefs with real audience impact",
-        "- Mentorship from experienced broadcast producers"
-      ].join("\n"),
-      mediaType: "IMAGE",
-      mediaPath: null,
-      demoImage: "/assets/Broadcast%20Brands/FM_Brands_Intro_Personality.webp"
-    },
-    {
-      id: "demo-digital-sales",
-      title: "Digital Sales Executive",
-      closingDate: null,
-      location: "Windhoek",
-      department: "Sales",
-      description: [
-        "About the role",
-        "Grow Future Media’s digital brands with clients who want measurable reach across Specials.na, Shop Beat, Property News and more.",
-        "You’ll bring",
-        "- Media or digital sales experience",
-        "- Confidence presenting packages and results",
-        "- A hunger to build lasting client relationships",
-        "You’ll do",
-        "- Pitch digital packages and campaign ideas",
-        "- Build proposals with brand and creative teams",
-        "- Own the pipeline from first call to flight",
-        "What’s in it for you",
-        "- Competitive commission structure",
-        "- Access to Namibia’s strongest digital inventory",
-        "- Close collaboration with broadcast sales"
-      ].join("\n"),
-      mediaType: "IMAGE",
-      mediaPath: null,
-      demoImage: "/assets/Digital/FM_Brands_Digital_Intro_Personality.webp"
-    },
-    {
-      id: "demo-video-editor",
-      title: "Video Editor",
-      closingDate: null,
-      location: "Windhoek",
-      department: "Production",
-      description: [
-        "About the role",
-        "Cut stories for One Africa, social and brand campaigns that hold attention, from commercials to show packages.",
-        "You’ll bring",
-        "- Proven editing skills in Premiere, Resolve or similar",
-        "- An eye for pace, sound and on-brand graphics",
-        "- Comfort working to broadcast and digital deadlines",
-        "You’ll do",
-        "- Edit commercials, social clips and show packages",
-        "- Collaborate with producers and creatives",
-        "- Deliver clean masters ready for air and web",
-        "What’s in it for you",
-        "- Varied briefs across TV, social and brand",
-        "- Modern tools and a collaborative studio culture",
-        "- Room to grow into senior edit / motion roles"
-      ].join("\n"),
-      mediaType: "IMAGE",
-      mediaPath: null,
-      demoImage: "/assets/vacancies/handshake.webp"
-    }
-  ];
-
   function jobImageHtml(job, fallbackTitle) {
     const alt = escape(fallbackTitle || job.title || "Vacancy");
     const fallback = `/assets/vacancies/handshake.webp`;
@@ -244,18 +163,13 @@
     grid.innerHTML = `<p class="jobs-loading">Loading live roles…</p>`;
     const bind = (items, isDemo) => {
       if (!items.length) {
-        grid.innerHTML = `<p class="jobs-empty">No open roles right now. Check back soon or <a href="/freelancer.html">join our freelance list</a>.</p>`;
+        grid.innerHTML = `<p class="jobs-empty">No open position at the moment.</p>`;
         return;
       }
       renderVacancyCards(grid, items, isDemo);
       grid.onclick = async e => {
         const card = e.target.closest(".job-card");
-        if (!card) return;
-        if (card.dataset.demo === "1") {
-          const job = demoVacancies.find(item => String(item.id) === card.dataset.id);
-          if (job) openVacancyDetail(job, true);
-          return;
-        }
+        if (!card || card.dataset.demo === "1") return;
         try {
           const job = (await FM.request("/api/vacancies/public/" + card.dataset.id)).data;
           openVacancyDetail(job, false);
@@ -267,10 +181,9 @@
     try {
       const res = await FM.request("/api/vacancies/public");
       const items = res.data || [];
-      if (!items.length) { bind(demoVacancies, true); return; }
       bind(items, false);
     } catch (error) {
-      bind(demoVacancies, true);
+      bind([], false);
     }
   }
 
